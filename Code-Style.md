@@ -40,7 +40,7 @@ _Mojoc strictly follow this code style to ensure the C code readability and unif
 * The variable of function get out argument begin with prefix **`'out'`**, then the whole is **`smallCamelCased`**.
   ```
   void (*OnSaveData)(void**   outSaveData,   int*         outLength);
-  void (*MultiplyMM)(Matrix4* left,          Matrix4*     right, Matrix4* outMatrix4);
+  void (*Inverse)   (Matrix4* matrix4,       Matrix4*     outInverse);
   void Init         (int      valueTypeSize, ArrayIntMap* outArrayIntMap);
   ```
 
