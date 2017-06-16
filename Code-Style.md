@@ -117,7 +117,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   ```c
   extern void         Application_Main        ();
   static inline void  AApplication_AppendChild(Component* child);
-  static inline char* AArrayStrMap_GetKey     (void*     valuePtr, int valueTypeSize);
+  static inline float AGLTool_ToGLWidth       (float      screenWidth);
   static inline float AMath_Random            ();
   ```
 
