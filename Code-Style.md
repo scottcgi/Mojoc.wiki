@@ -45,6 +45,24 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   void Init         (int      valueTypeSize, ArrayIntMap* outArrayIntMap);
   ```
 
+* The variable of function pointer use **`BigCamelCased`**.
+  ```c
+  typedef struct
+  {
+      void (*OnPause)  ();
+      void (*OnResume) ();
+      void (*OnDestroy)();
+  }
+  ApplicationCallbacks;
+
+  typedef struct
+  {
+      TweenActionValueOnGet OnGet;
+      TweenActionValueOnSet OnSet;
+  }
+  TweenActionValueGetSet;
+  ```
+
 
 ## Goto Label Naming
 
@@ -91,11 +109,27 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   InputTouchType;
   ```
 
-* typedef enum use **`BigCamelCased`**.
+* The typedef enum use **`BigCamelCased`**.
 
 ## Function Naming
-* The global function use **`BigCamelCased`**.
+
+* The global function and global inline function use **`BigCamelCased`**, and must has prefix separated by '_'.
   ```c
-  extern void ApplicationMain();
-  
+  extern void         Application_Main        ();
+  static inline void  AApplication_AppendChild(Component* child);
+  static inline char* AArrayStrMap_GetKey     (void*     valuePtr, int valueTypeSize);
+  static inline float AMath_Random            ();
+  ```
+
+* The local function and local inline function use **`BigCamelCased`**;
+  ```c
+  static void         LoadingRun    (Coroutine* coroutine);
+  static inline float GetWorldScaleY(Drawable*  drawable);
+  ```
+
+* The typedef function use **`BigCamelCased`**, and must has prefix.
+  ```c
+  typedef float (*TweenActionValueOnGet)(void*      target);
+  typedef void  (*TweenActionValueOnSet)(void*      target, float value);
+  typedef void  (*CoroutineRun)         (Coroutine* coroutine);
   ```
