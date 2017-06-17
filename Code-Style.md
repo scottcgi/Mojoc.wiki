@@ -133,3 +133,16 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   typedef void  (*TweenActionValueOnSet)(void*      target, float value);
   typedef void  (*CoroutineRun)         (Coroutine* coroutine);
   ```
+
+* The function operation may not succeed and return the flag result, begin with prefix **`'Try'`**, then the whole is **`BigCamelCased`**.
+  ```c
+  void* (*TryPut)   (ArrayIntMap* arrayIntMap, intptr_t key, void* valuePtr);
+  bool  (*TryRemove)(ArrayIntMap* arrayIntMap, intptr_t key);
+  ```
+
+* The function return boolean which is operation purpose, begin with prefix **`'Is'`**, then the whole is **`BigCamelCased`**.
+  ```c
+  bool (*IsContains)(ArrayIntSet* arrayIntSet, intptr_t element);
+  ```
+
+## 
