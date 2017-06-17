@@ -140,9 +140,11 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   bool  (*TryRemove)(ArrayIntMap* arrayIntMap, intptr_t key);
   ```
 
-* The function return boolean which is operation purpose, begin with prefix **`'Is'`**, then the whole is **`BigCamelCased`**.
+* The function return boolean which is operation purpose, begin with prefix **`'Is'`** or **`Test'`** or **`'Check'`** , then the whole is **`BigCamelCased`**.
   ```c
-  bool (*IsContains)(ArrayIntSet* arrayIntSet, intptr_t element);
+  bool (*IsContains)         (ArrayIntSet*  arrayIntSet, intptr_t element);
+  bool (*TestPolygonPoint)   (Array(float)* vertexArr,   float x, float y);
+  bool ADrawable_CheckVisible(Drawable*     drawable);
   ```
 
 * The function named **`'Release'`**, means free struct members memory space.
@@ -205,4 +207,88 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 
 * The **`if`**, **`while`**, **`for`**, must have **`'{'`** and **`'}'`**.
 * The **`operator`** at least one **`space`** on both sides.
+  ```c
+  vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX) <= x
+  ```
 
+* The **`'break'`** tab indent in switch case.
+  ```c
+  switch (111)
+  {
+      case 0:
+          break;
+
+      case 1:
+      {
+          break;
+      }
+  }
+  ```
+
+* Empty **`two lines`** between **`function`** and **`block comment`** and **`parameter macro define`**.
+  ```c
+  ...
+
+  
+  static inline void Function1()
+  {
+       // ...
+  }
+
+
+  static inline void Function1()
+  {
+       // ...
+  }
+
+
+  /*
+  --------------
+  block comment
+  --------------
+  */
+
+
+  #define Array(elementType) Array
+
+
+  ...
+  ```
+
+* Empty **`two lines`** or **`no line`** between **`type define`**.
+  ```c
+  ...
+
+
+  struct
+  {
+
+  }
+  TweenActionValue;
+
+
+  typedef struct TweenAction TweenAction;
+  typedef void   (*TweenActionOnComplete)(TweenAction* action);
+
+
+  struct
+  {
+
+  }
+  TweenActionValue;
+
+
+  ...
+  ```
+
+* Empty **`one line`** between struct property.
+* Empty **`one line`** or **`no line`** between **`#include`** and **`#define`**.
+
+* The **`split line`** in function body empty **`one line`** else empty **`two lines`**.
+  ```c
+  // this is split line, copy use
+  //--------------------------------------------------------------------------------------------------
+  ```
+
+* 
+ 
