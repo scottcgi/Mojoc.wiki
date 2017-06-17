@@ -145,4 +145,64 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   bool (*IsContains)(ArrayIntSet* arrayIntSet, intptr_t element);
   ```
 
-## 
+* The function named **`'Release'`**, means free struct members memory space.
+
+* The function begin with prefix **`'Create'`**, means return malloc pointer, so for delete first **`'Release'`** and then **`free`** it.
+  ```c
+  ArrayList* (*Create)            (int elementTypeSize);
+  ArrayList* (*CreateWithSize)    (int elementTypeSize, int size);
+  ArrayList* (*CreateWithCapacity)(int elementTypeSize, int capacity);
+  ```
+
+* The function begin with prefix **`'Init'`**, means pointer members memory on stack, so just **`'Release'`** for delete.
+  ```c
+  void (*Init)            (int elementTypeSize, ArrayList*               outArrayList);
+  void (*InitWithSize)    (int elementTypeSize, int size,     ArrayList* outArrayList);
+  void (*InitWithCapacity)(int elementTypeSize, int capacity, ArrayList* outArrayList);
+  ```
+
+## Struct Naming
+* The struct or typedef struct, use **`BigCamelCased`**.
+
+## Macro Naming
+* The head define macro, use **`upper case words`** separated by **`'_'`** and end with **`'H'`**.
+  ```c
+  #ifndef STYLE_GUIDE_H
+  #define STYLE_GUIDE_H
+  ```
+
+* The macro without parameters, use **`upper case words`** case words separated by **`'_'`**.
+  ```c
+  #define MATH_PI  3.141592653589793
+  #define MATH_2PI 6.283185307179586
+  #define MATH_PI2 1.570796326794897
+  ```
+
+* The macro with parameters, use **`BigCamelCased`**, and must has prefix separated by '_'.
+  ```c
+  // not aligned brackets, because macro rules limit
+  #define AMath_Min(x, y) 
+  #define AStruct_GetParent2(memberPtr, structType)
+  #define ACoroutine_YieldFrames(waitFrames)
+  ```
+
+## Others Naming
+* The **`file name`**, **`folder name`**, **`resource name`**, use **`BigCamelCased`**.
+
+
+---------------------------------------------------------------------------------------------------
+
+
+## Format
+
+* Use both **`tab`** and **`space`** key, and **`tab`** key indent 4 spaces.
+* The **`'{'`** and **`'}'`** in separate line.
+  ```c
+  {
+    // '{' and '}' have the same rights !
+  }
+  ```
+
+* The **`if`**, **`while`**, **`for`**, must have **`'{'`** and **`'}'`**.
+* The **`operator`** at least one **`space`** on both sides.
+
