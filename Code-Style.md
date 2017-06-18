@@ -191,8 +191,10 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 ## Others Naming
 * The **`file name`**, **`folder name`**, **`resource name`**, use **`BigCamelCased`**.
 
+  
 
 ---------------------------------------------------------------------------------------------------
+  
 
 
 ## Format
@@ -211,6 +213,15 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX) <= x
   ```
 
+* The function body use **`tab indent`**;
+  ```c
+  void function()
+  {
+      int a;
+      int b;
+  }
+  ```
+
 * The **`'break'`** tab indent in switch case.
   ```c
   switch (111)
@@ -225,7 +236,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   }
   ```
 
-* Empty **`two lines`** between **`function`** and **`block comment`** and **`parameter macro define`**.
+* Empty **`two lines`** between **`function`** and **`block comment`** and **`parameter macro define`** and  **`type define`** and **`different define`**.
   ```c
   ...
 
@@ -236,7 +247,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   }
 
 
-  static inline void Function1()
+  static void Function2()
   {
        // ...
   }
@@ -252,6 +263,12 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   #define Array(elementType) Array
 
 
+  struct 
+  {
+    // ...
+  }
+
+
   ...
   ```
 
@@ -262,7 +279,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 
   struct
   {
-
+    // ...
   }
   TweenActionValue;
 
@@ -273,7 +290,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 
   struct
   {
-
+    // ...
   }
   TweenActionValue;
 
@@ -281,14 +298,100 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   ...
   ```
 
-* Empty **`one line`** between struct property.
-* Empty **`one line`** or **`no line`** between **`#include`** and **`#define`**.
+* Empty **`one line`** or **`no line`** between struct property.
+  ```c
+  struct  Drawable
+  {
+      UserData  userData[1];
+
+      float     width;
+      float     height;
+
+      Drawable* parent;
+
+      float     positionX;
+      float     positionY;
+      float     positionZ;
+  }
+  ```
+
+* Empty **`one line`** or **`no line`** between **`#include`** and **`no parameter macro define`**.
+  ```c
+  #include <stdbool.h>
+  #include <string.h>
+
+  #include "Engine/Graphics/OpenGL/MeshDefine.h"
+  #include "Engine/Toolkit/Utils/Array.h"
+  #include "Engine/Graphics/OpenGL/Texture.h"
+
+
+  #define PLATFORM_ANDROID 0
+  #define PLATFORM_IOS     1
+
+  #define PLATFORM_TARGET  PLATFORM_ANDROID
+  ```
 
 * The **`split line`** in function body empty **`one line`** else empty **`two lines`**.
   ```c
   // this is split line, copy use
   //--------------------------------------------------------------------------------------------------
+
+
+  void function1();
+
+
+  //--------------------------------------------------------------------------------------------------
+  
+
+  void function2();
+
+
+  void function3()
+  {
+      int a;
+
+      //--------------------------------------------------------------------------------------------------
+ 
+      int b;
+  }
   ```
 
-* 
- 
+* Empty **`one line`** between **`code block`** or **`regional code`** in function body.
+* The **`macro condition`** and **`goto label tag`** **`no indent`**.
+  ```c
+  typedef struct
+  {
+       Sprite       sprite[1];
+       PhysicsBody* body;
+       Enemy*       enemy;
+       ArrowHitType hitType;
+
+  #ifdef APP_DEBUG
+
+       Drawable     debugDrawable[1];
+
+  #endif
+  }
+  Arrow;
+
+
+  void function1()
+  { 
+       goto Label:
+
+       int a;
+       int b;
+
+  Label:
+       int c;
+  }
+  ``` 
+
+* In **`code block`** or **`regional code`**  vertical alignment.
+  ```c
+  Look all examples above, and will feel it.
+  ```
+
+---------------------------------------------------------------------------------------------------
+  
+## Code Comment
