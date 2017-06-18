@@ -213,9 +213,23 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX) <= x
   ```
 
-* The function body use **`tab indent`**;
+* The between **`'{'`** and **`'}'`** use **`tab indent`**;
   ```c
   void function()
+  {
+      int a;
+      int b;
+  }
+
+
+  struct A
+  {
+      int a;
+      int b;
+  }
+
+
+  if (condition)
   {
       int a;
       int b;
@@ -243,13 +257,13 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   
   static inline void Function1()
   {
-       // ...
+      
   }
 
 
   static void Function2()
   {
-       // ...
+      
   }
 
 
@@ -265,7 +279,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 
   struct 
   {
-    // ...
+    
   }
 
 
@@ -279,7 +293,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 
   struct
   {
-    // ...
+    
   }
   TweenActionValue;
 
@@ -290,7 +304,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 
   struct
   {
-    // ...
+    
   }
   TweenActionValue;
 
@@ -395,3 +409,31 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 ---------------------------------------------------------------------------------------------------
   
 ## Code Comment
+* Outside function body use **`'/***/'`**.
+  ```c
+  /**
+   * Comment struct
+   */  
+  struct A
+  {   
+      /**
+       * Comment property
+       */ 
+      int a;
+      
+      /**
+       * Comment function
+       */
+      void (*Function)();
+  }
+  ```
+
+* In function body, use **`'//'`**.
+* The comment **`code block`** or **`regional code`**:
+  ```c
+  /*
+  ----------------------------------------------------------------------------------------------------
+    This is means comment few blocks of code
+  ----------------------------------------------------------------------------------------------------
+  */
+  ```
