@@ -448,4 +448,4 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
    * such as varargs.
 
 * Do not use 0 or 1 as boolean value, non-boolean value use conditional expressions in conditional judgments.
-* The **`'const'`** variable is not modified in both user and implementor. Can not define **`'const'`** in **`'.h' `**file and modified in **`'.c'`** file.
+* The **`'const'`** variable is not modified in both user and implementor. Can not define **`'const'`** in **`'.h'`** file and modified in **`'.c'`** file.
