@@ -51,4 +51,4 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
   
   * The **`Drawable`** object hold the data.
   * The **`ADrawable`** object hold the behavior.
-  * The **`Create`** function **`'malloc'`** the Drawable memory like **`'new'`** keyword.
+  * The **`Create`** function **`malloc`** the Drawable memory like **`new`** keyword.
