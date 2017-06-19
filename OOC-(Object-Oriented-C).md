@@ -3,7 +3,7 @@ _Mojoc strictly follow this OOC programing model. This model supports C language
 ## Singleton
 The Singleton pattern is very important to Mojoc. In C language the data and behavior are separated and there is no namespace. The singleton can abstract a group of behavior and give it namespace. This model build a parallel data struct and behavior struct that correspond to the 'class' of OOP model.
 
-* In **`'.h'`** file
+* In **`.h`** file
   ```c
   struct ADrawable
   {
@@ -17,7 +17,7 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
   * The **`struct ADrawable`** is type name, **`ADrawable[1]`** is object name.
   * The ADrawable object defined as a array, can let it used like a pointer.
 
-* In **`'.c'`** file
+* In **`.c`** file
   ```c
   struct ADrawable ADrawable[1] =
   {
@@ -28,7 +28,7 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
 
 
 ## Encapsulation
-* In **`'.h'`** file
+* In **`.h`** file
   ```c
   typedef struct Drawable Drawable;  
   struct  Drawable  
@@ -51,3 +51,4 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
   
   * The **`Drawable object`** hold the data.
   * The **`ADrawable object`** hold the behavior.
+  * The **`Create`** function **`'malloc'`** the Drawable memory like **`'new'`** keyword.
