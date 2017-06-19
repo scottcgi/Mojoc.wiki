@@ -13,9 +13,9 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
   extern struct ADrawable ADrawable[1];
   ```
   
-  * The ADrawable is singleton, global unique.
+  * The **`ADrawable`** is singleton, global unique.
   * The **`struct ADrawable`** is type name, **`ADrawable[1]`** is object name.
-  * The ADrawable object defined as a array, can let it used like a pointer.
+  * The **`ADrawable`** object defined as a array, can let it used like a pointer.
 
 * In **`.c`** file
   ```c
@@ -24,7 +24,7 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
   };
   ```
  
-  * Just initialize the singleton ADrawable object.
+  * Just initialize the singleton **`ADrawable`** object.
 
 
 ## Encapsulation
@@ -49,6 +49,6 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
   extern ADrawable ADrawable[1]; 
   ```
   
-  * The **`Drawable object`** hold the data.
-  * The **`ADrawable object`** hold the behavior.
+  * The **`Drawable`** object hold the data.
+  * The **`ADrawable`** object hold the behavior.
   * The **`Create`** function **`'malloc'`** the Drawable memory like **`'new'`** keyword.
