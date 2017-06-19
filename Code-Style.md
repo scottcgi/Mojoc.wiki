@@ -30,7 +30,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   particle->isActive
   ```
 
-* The singleton variable begin with prefix **`A`**, then the whole is **`BigCamelCased`**.
+* The singleton variable begin with prefix **`'A'`**, then the whole is **`BigCamelCased`**.
   ```c
   extern struct AComponent   AComponent  [1];
   extern struct ADrawable    ADrawable   [1];
@@ -76,7 +76,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   ```
 
 ## Enum Naming
-* The enum use **`BigCamelCased`**, and must has prefix separated by **`_`**.
+* The enum use **`BigCamelCased`**, and must has prefix separated by **`'_'`**.
   ```c
   enum
   {
@@ -113,7 +113,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 
 ## Function Naming
 
-* The global function and global inline function use **`BigCamelCased`**, and must has prefix separated by **`_`**.
+* The global function and global inline function use **`BigCamelCased`**, and must has prefix separated by **`'_'`**.
   ```c
   extern void         Application_Main        ();
   static inline void  AApplication_AppendChild(Component* child);
@@ -167,20 +167,20 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 * The struct or typedef struct, use **`BigCamelCased`**.
 
 ## Macro Naming
-* The head define macro, use **`upper case words`** separated by **`_`** and end with **`H`**.
+* The head define macro, use **`upper case words`** separated by **`'_'`** and end with **`'H'`**.
   ```c
   #ifndef STYLE_GUIDE_H
   #define STYLE_GUIDE_H
   ```
 
-* The macro without parameters, use **`upper case words`** case words separated by **`_`**.
+* The macro without parameters, use **`upper case words`** case words separated by **`'_'`**.
   ```c
   #define MATH_PI  3.141592653589793
   #define MATH_2PI 6.283185307179586
   #define MATH_PI2 1.570796326794897
   ```
 
-* The macro with parameters, use **`BigCamelCased`**, and must has prefix separated by **`_`**.
+* The macro with parameters, use **`BigCamelCased`**, and must has prefix separated by **`'_'`**.
   ```c
   // not aligned brackets, because macro rules limit
   #define AMath_Min(x, y) 
@@ -200,20 +200,20 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 ## Format
 
 * Use both **`tab`** and **`space`** key, and **`tab`** key indent 4 spaces.
-* The **`{`** and **`}`** in separate line.
+* The **`'{'`** and **`'}'`** in separate line.
   ```c
   {
     // '{' and '}' have the same rights !
   }
   ```
 
-* The **`if`**, **`while`**, **`for`**, must have **`{`** and **`}`**.
+* The **`if`**, **`while`**, **`for`**, must have **`'{'`** and **`'}'`**.
 * The **`operator`** at least one **`space`** on both sides.
   ```c
   vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX)
   ```
 
-* The between **`{`** and **`}`** use **`tab indent`**;
+* The between **`'{'`** and **`'}'`** use **`tab indent`**;
   ```c
   void function()
   {
