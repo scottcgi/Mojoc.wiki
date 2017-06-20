@@ -380,9 +380,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
        ArrowHitType hitType;
 
   #ifdef APP_DEBUG
-
        Drawable     debugDrawable[1];
-
   #endif
   }
   Arrow;
@@ -399,6 +397,21 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
        int c;
   }
   ``` 
+
+* In **`macro condition`**, if content **`no indent`** empty **`one line`** relative to **`macro condition`**, else **`no space`**.
+  ```c
+  #ifdef APP_DEBUG
+
+  static Drawable debugCollisionBoundingBox[1];
+
+  #endif
+
+
+  #ifdef APP_DEBUG
+      Drawable debugDrawable[1];
+  #endif
+  ```
+
 
 * In **`code block`** or **`regional code`**  vertical alignment.
   ```c
