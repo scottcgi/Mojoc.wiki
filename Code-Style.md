@@ -199,7 +199,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 
 ## Format
 
-* Use both **`tab`** and **`space`** key, and **`tab`** key indent 4 spaces.
+* Use **`space`** key indent.
 * The **`'{'`** and **`'}'`** in separate line.
   ```c
   {
@@ -213,7 +213,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX)
   ```
 
-* The between **`'{'`** and **`'}'`** use **`tab indent`**;
+* The between **`'{'`** and **`'}'`** use **`4 spaces indent`**;
   ```c
   void function()
   {
@@ -236,7 +236,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   }
   ```
 
-* The **`break`** tab indent in switch case.
+* The **`break`** **`4 spaces indent`** in switch case.
   ```c
   switch (111)
   {
