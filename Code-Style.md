@@ -199,7 +199,6 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 
 ## Format
 
-* Use **`space`** key indent.
 * The **`'{'`** and **`'}'`** in separate line.
   ```c
   {
@@ -207,12 +206,13 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   }
   ```
 
-* The **`if`**, **`while`**, **`for`**, must have **`'{'`** and **`'}'`**.
+* The **`if`**, **`while`**, **`for`**, **`switch`**, must have **`'{'`** and **`'}'`**.
+* The **`if`**, **`while`**, **`for`**, **`switch`**, **`one space`** with **`()`**.
 * The **`operator`** at least one **`space`** on both sides.
   ```c
   vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX)
   ```
-
+* Use **`space`** key indent.
 * The between **`'{'`** and **`'}'`** use **`4 spaces indent`**;
   ```c
   void function()
@@ -236,7 +236,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   }
   ```
 
-* The **`break`** **`4 spaces indent`** in switch case.
+* The **`case`** **`4 spaces indent, and `** **`break`** **`4 spaces indent`** in switch case.
   ```c
   switch (111)
   {
