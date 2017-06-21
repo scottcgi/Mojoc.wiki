@@ -203,7 +203,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
 
 ## Format
 * Use **`space`** key indent, **`not tab`** key.
-* One line max 120 chars.
+* One line **`max 120`** chars.
 * The **`'{'`** and **`'}'`** in separate line.
   ```c
   {
