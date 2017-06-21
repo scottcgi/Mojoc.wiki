@@ -7,8 +7,8 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 
 * The common variable use **`smallCamelCased`**.
     ```c
-    int               **keyLength**;
-    int               valueTypeSize**;
+    int               keyLength;
+    int               valueTypeSize;
     SkeletonBone*     bone;
     SkeletonBoneData* boneData;
     Drawable*         drawable;
@@ -199,6 +199,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 
 ## Format
 * Use **`space`** key indent, **`not tab`** key.
+* One line max 120 chars.
 * The **`'{'`** and **`'}'`** in separate line.
   ```c
   {
@@ -346,7 +347,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 
 * The **`split line`** in function body empty **`one line`** else empty **`two lines`**.
   ```c
-  // this is split line, copy use
+  // this is split line
   //--------------------------------------------------------------------------------------------------
 
 
@@ -421,7 +422,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
 ---------------------------------------------------------------------------------------------------
   
 ## Code Comment
-* Outside function body use **`/***/`**.
+* Outside function body use **`/***/`**, and first letter upper case.
   ```c
   /**
    * Comment struct
@@ -440,8 +441,8 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   }
   ```
 
-* In function body, use **`//`**.
-* The comment **`code block`** or **`regional code`**:
+* In function body, use **`//`**, and first letter lower case.
+* The comment **`code block`** or **`regional code`**, first letter upper case:
   ```c
   /*
   ----------------------------------------------------------------------------------------------------
