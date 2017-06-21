@@ -212,3 +212,4 @@ spriteBatch->sprite->drawable->Draw = SpriteBatchDraw;
 * [Drawable.c](https://github.com/scottcgi/Mojoc/blob/master/Engine/Graphics/Draw/Drawable.c)
 * [Sprite.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Graphics/OpenGL/Sprite.h)
 * [Sprite.c](https://github.com/scottcgi/Mojoc/blob/master/Engine/Graphics/OpenGL/Sprite.c)
+* [Struct.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Toolkit/Head/Struct.h)
