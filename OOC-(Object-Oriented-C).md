@@ -57,27 +57,27 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
 ## Inheritance
 The inheritance is **`superclass`** struct all datas are embedded in **`subclass`** struct. Then one **`malloc`** can get all memory in inheritance chain, and one **`free`** on subclass object can release all memory in  inheritance chain.
 
-```c
-typedef struct Drawable Drawable;  
-struct  Drawable  
-{  
-    int a;
-};
+  ```c
+  typedef struct Drawable Drawable;  
+  struct  Drawable  
+  {  
+      int a;
+  };
 
 
-typedef struct
-{
-    Drawable drawable[1];
-}
-Sprite;
+  typedef struct
+  {
+      Drawable drawable[1];
+  }
+  Sprite;
 
 
-struct ASprite
-{
-    Sprite* (*Create)();  
-    void    (*Init)  (Sprite* outSprite);  
-};
-```
+  struct ASprite
+  {
+      Sprite* (*Create)();  
+      void    (*Init)  (Sprite* outSprite);  
+  };
+  ```
 
 * The **`Drawable`** is **`superclass`**.
 * The **`Sprite`**   is **`subclass`**.
@@ -86,6 +86,7 @@ struct ASprite
 * In **`C`** there is no limit of inheritance number, the **`subclass`** can inheritance any numbers of **`superclass`**. This is a new angle of abstract.
 
 #### How to visit subclass from superclass ?
+
 ```c
 /**
  * Get struct pointer from member pointer
@@ -102,7 +103,7 @@ Sprite* sprite = AStruct_GetParent2(drawable, Sprite);
 * With this ability, we can hold **`superclass ptr`** execute same interface, but different implementation of **`subclass`**. This is **`polymorphism`**.
 
 ## Composite
-The composite is independent struct ptr are embedded in struct .
+The **`composite`** is independent struct ptr are embedded in struct .
 
 ```c
 typedef struct Drawable Drawable;  
@@ -112,9 +113,10 @@ struct  Drawable
 }; 
 ```
 
-* The **`parent`** composite into **`Drawable`**, the memory manage by independent **`Create`** and **`Release`**.
+* The **`parent`** composite into **`Drawable`**, the memory manage by independent **`Create`** and **`Release`** of **`parent`**.
 
 ## Polymorphism
+
 ```c
 typedef struct Drawable Drawable;  
 struct  Drawable  
@@ -165,12 +167,14 @@ typedef struct
     Drawable drawable[1];  
 }  
 Sprite;  
-  
+
+
 struct ASprite
 {  
     void (*Draw)(Drawable* drawable);  
 };  
-  
+
+
 extern ASprite ASprite;  
 ```
 
@@ -192,7 +196,8 @@ static void SpriteBatchDraw(Drawable* drawable)
       
       // do extra things...
 }  
-  
+
+
 // override
 spriteBatch->sprite->drawable->Draw = SpriteBatchDraw;
 ```
