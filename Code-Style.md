@@ -1,7 +1,7 @@
 _Mojoc strictly follow this code style to ensure the C code readability and uniformity. This code style is important to understand how Mojoc works._
 
 ## Naming
-The basic use `CamelCased`, this is **`BigCamelCased`**, this is **`smallCamelCased`**.
+The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCamelCased`**.
 
 ## Variable Naming
 
