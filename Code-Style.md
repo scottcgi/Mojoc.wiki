@@ -1,7 +1,7 @@
 _Mojoc strictly follow this code style to ensure the C code readability and uniformity. This code style is important to understand how Mojoc works._
 
 ## Naming
-The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCased`**.
+The basic use `CamelCased`, this is **`BigCamelCased`**, this is **`smallCamelCased`**.
 
 ## Variable Naming
 
@@ -55,6 +55,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
   }
   ApplicationCallbacks;
 
+
   typedef struct
   {
       TweenActionValueOnGet OnGet;
@@ -84,11 +85,13 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
       HeroState_DieOver,
   };
 
+
   enum
   {
       CollisionGroup_HeroBody   = 1,
       CollisionGroup_HeroAttack = 1 << 1,
   };
+
 
   typedef enum
   {
@@ -98,6 +101,7 @@ The basic use CamelCased, this is **`BigCamelCased`**, this is **`smallCamelCase
       FontTextAlignment_VerticalBottom,
   }
   FontTextAlignment;
+
 
   typedef enum
   {
