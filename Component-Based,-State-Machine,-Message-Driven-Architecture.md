@@ -26,8 +26,30 @@ struct AComponent
 * Parallel child components are sorted by **`order`**.
 
 ## State-Machine
-A **`Component`** has one or more states, and must be in a state. This means the **`Component`** has own **`State-Machine`**. Why **`Component`** has a **`State-Machine`** ? Because everything has a state, this is an abstract mapping. The **`Component`** as a minimal reusable structure, usually has **`data`** and **`behavior`**, the state is different **`behaviors`** under the different **`data`**.
+A **`Component`** has one or more states, and must be in a state. This means the **`Component`** has own **`State-Machine`**. Why **`Component`** has a **`State-Machine`** ? Because everything has a state, this is an abstract mapping. The **`Component`** as a minimal reusable structure, usually has **`data`** and **`behavior`**, the state is the presentation of different **`behaviors`** under the different **`data`**.
 
 ```c
+struct ComponentState
+{
+    int  id;
+    void (*Update)     (Component* component, float deltaSeconds);
+    void (*UpdateAfter)(Component* component, float deltaSeconds);
+    bool (*OnMessage)  (Component* component, void* sender, int subject, void* extraData);
+};
 
+
+struct Component
+{
+    ComponentState*                       curState;
+    ComponentState*                       preState;
+    ComponentState*                       defaultState;
+    ArrayIntMap(stateId, ComponentState*) stateMap[1];
+};
+
+
+struct AComponent
+{
+    void            (*SetState)(Component* component, int stateId);
+    ComponentState* (*AddState)(Component* component, int stateId, ComponentStateOnMessage onMessage, ComponentStateUpdate update);
+};
 ```
