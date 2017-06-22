@@ -1,1 +1,1 @@
-_**Welcome to the Mojoc wiki !**_
+_**Welcome to the Mojoc wiki ...**_
