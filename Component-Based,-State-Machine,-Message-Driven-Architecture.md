@@ -53,3 +53,5 @@ struct AComponent
     ComponentState* (*AddState)(Component* component, int stateId, ComponentStateOnMessage onMessage, ComponentStateUpdate update);
 };
 ```
+
+* Each state has unique id and can receive handle message.
