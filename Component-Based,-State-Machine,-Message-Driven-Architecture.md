@@ -1,0 +1,33 @@
+_Mojoc combines **`Component-Based`**, **`State-Machine`**, **`Message-Driven`** in one structure, which is [Component](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Component.h)_.
+
+## Component-Based
+Here, there is no **`Entity`** to manage **`Components`**. The **`Entity`** function is merged into the **`Component`**. So all components build a **`recursive tree structure`**. A **`Component`** is a minimal reusable structure, and can manage a group of child **`Components`**.
+
+```c
+struct Component
+{
+    int                            order;
+    Component*                     parent;
+    ArrayIntMap(order, Component*) childMap[1];
+};
+
+
+struct AComponent
+{
+    void  (*AddChild)          (Component* parent, Component* child, int order);
+    void  (*AppendChild)       (Component* parent, Component* child);
+    void  (*RemoveChild)       (Component* parent, Component* child);
+    void  (*RemoveAllChildren) (Component* parent);
+    void  (*ReorderAllChildren)(Component* parent);
+};
+```
+
+* **`Component`** through **`childMap`** control child components.
+* Parallel child components are sorted by **`order`**.
+
+## State-Machine
+A **`Component`** has one or more states, and must be in a state. This means the **`Component`** has own **`State-Machine`**. Why **`Component`** has a **`State-Machine`** ? Because everything has a state, this is an abstract mapping. The **`Component`** as a minimal reusable structure, usually has **`data`** and **`behavior`**, the state is different **`behaviors`** under the different **`data`**.
+
+```c
+
+```
