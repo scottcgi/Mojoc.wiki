@@ -79,3 +79,6 @@ struct AComponent
 * **`SendMessage`** and **`Notify`**, both use **`OnMessage`** receive message notification.
 * **`SendMessage`** for all child components.
 * **`Notify`** for subscription components.
+
+## Mojoc Component
+It's a minimal **`reusable`**, **`interactive`**, **`stateful`**, **`composable`** structure.
