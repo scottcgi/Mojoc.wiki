@@ -54,4 +54,28 @@ struct AComponent
 };
 ```
 
-* Each state has unique id and can receive handle message.
+* Each state can **`receive`** and **`handle`** message.
+* **`Components`** can build a **`hierarchical state machine`** system.
+
+## Message-Driven
+**`Component`** can be either a message publisher or a message subscriber. It‘s like a minimal interactive structure, **`Component`** implement **`control`** and **`feedback`**.
+
+```c
+struct Component
+{
+    ArrayIntSet(Component*) observerSet[1];
+};
+
+
+struct AComponent
+{
+    void (*AddObserver)   (Component* sender,    Component* observer);
+    void (*RemoveObserver)(Component* sender,    Component* observer);
+    bool (*SendMessage)   (Component* component, void*      sender,  int   subject, void* extraData);
+    void (*Notify)        (Component* sender,    int        subject, void* extraData);
+};
+```
+
+* **`SendMessage`** and **`Notify`**, both use **`OnMessage`** receive message notification.
+* **`SendMessage`** for all child components.
+* **`Notify`** for subscription components.
