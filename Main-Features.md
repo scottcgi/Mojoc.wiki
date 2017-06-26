@@ -85,3 +85,9 @@ This module provide cross-platform audio implementation.
 * [DrawAtlas.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Extension/DrawAtlas.h), implement draw **`texture atlas`**.
 * [Font.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Extension/Font.h), implement **`texture font`** by **`Mesh`** and **`TextureAtlas`**.
 * [TextureAtlas.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Extension/TextureAtlas.h), implement [Texture-packer-Editor](https://github.com/libgdx/libgdx/wiki/Texture-packer) which integrated into **`spine-editor`**.
+
+## Mojoc Application Module
+[Application](https://github.com/scottcgi/Mojoc/tree/master/Engine/Application) module is **`platform glue layer`**. Provide **`app lifecycle`**, **`input event`**, **`native glue`**, **`component architecture`** and so on.
+
+* [JniTool.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Platform/Android/JniTool.h), implement **`android jni`** tools, make Mojoc call java code easier.
+* [NativeGlue.c](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Platform/Android/NativeGlue.c), implement android **`native glue layer`**, not use the **`android_native_app_glue.h`** code, just directly build on **`ANativeActivity`** in NDK. But in IOS, the glue layer write in platform code **`swift`**, see [GameViewController.swift](https://github.com/scottcgi/Mojoc/blob/master/Samples/SuperLittleRed/IOS/GameViewController.swift) and [AppDelegate.swift](https://github.com/scottcgi/Mojoc/blob/master/Samples/SuperLittleRed/IOS/AppDelegate.swift).
