@@ -91,3 +91,7 @@ This module provide cross-platform audio implementation.
 
 * [JniTool.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Platform/Android/JniTool.h), implement **`android jni`** tools, make Mojoc call java code easier.
 * [NativeGlue.c](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Platform/Android/NativeGlue.c), implement android **`native glue layer`**, not use the **`android_native_app_glue.h`** code, just directly build on **`ANativeActivity`** in NDK. But in IOS, the glue layer write in platform code **`swift`**, see [GameViewController.swift](https://github.com/scottcgi/Mojoc/blob/master/Samples/SuperLittleRed/IOS/GameViewController.swift) and [AppDelegate.swift](https://github.com/scottcgi/Mojoc/blob/master/Samples/SuperLittleRed/IOS/AppDelegate.swift).
+* [Application.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Application.h), implement app **`main entry`**, **`lifecycle event`** and **`callback interface`**.
+* [Component.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Component.h), implement **`Component-Based`**, **`State-Machine`**, **`Message-Driven`**.
+* [Input.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Input.h), implement cross-platform **`input event`**.
+* [Scheduler.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Scheduler.h), implement **`timer callback`** function.
