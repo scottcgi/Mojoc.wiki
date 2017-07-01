@@ -1,4 +1,4 @@
-_The roadmap gives the direction of Mojoc development._
+_The roadmap gives the direction of the Mojoc development._
 
 * #### Graphics
   * Support **`Primitive Restart`** and **`DrawInstance`**.
@@ -23,4 +23,11 @@ _The roadmap gives the direction of Mojoc development._
   * Memory **`management strategy`** for many to one.
   * More **`algorithm`** implementation.
   
-* #### Others 
+* #### Others
+  * Simple **`test unit`** for Mojoc features.
+  * Complete **`cross-platform UI`** module.
+  * Complete **`network`** module.
+  * **`Plug-in`** function extensions.
+  * **`Game editor`** implement by Mojoc self.
+  * **`Independent`** Mojoc inside modules or functions, such as **`Toolkit`**, **`Json parser`**.
+  * Game script language **`‘MojoScript’`**, and implement by **`C language`** with **`Toolkit`**.
