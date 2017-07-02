@@ -24,6 +24,7 @@ _The roadmap gives the direction of the Mojoc development._
   * More **`algorithm`** implementation.
   
 * #### Others
+  * Add **`third party`** lib build project.
   * Simple **`test unit`** for Mojoc features.
   * Complete **`cross-platform UI`** module.
   * Complete **`network`** module.
