@@ -1,11 +1,23 @@
-_Mojoc strictly follow this code style to ensure the C code readability and uniformity. This code style is important to understand how Mojoc works._
+Mojoc strictly follow this code style to ensure the C code readability and uniformity. This code style is important to understand how Mojoc works.
+
+* [Naming](#naming)
+* [Variable Naming](#variable-naming)
+* [Goto Label Naming](#goto-label-naming)
+* [Enum Naming](#enum-naming)
+* [Function Naming](#function-naming)
+* [Struct Naming](#struct-naming)
+* [Macro Naming](#macro-naming)
+* [Others Naming](#others-naming)
+* [Format](#format)
+* [Code Comment](#code-comment)
+* [Other Rules](#other-rules)
 
 ## Naming
-The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCamelCased`**.
+The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 
 ## Variable Naming
 
-* The common variable use **`smallCamelCased`**.
+* The common variable use smallCamelCased.
     ```c
     int               keyLength;
     int               valueTypeSize;
@@ -14,7 +26,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
     Drawable*         drawable;
     ```
 
-* The const use **`smallCamelCased`**.
+* The const use smallCamelCased.
   ```c
   static const char*  ids[AudioId_Length];
   static const char*  saveDataFileName = "MojocSaveDataFile";
@@ -22,7 +34,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   static const float  subDivPre        = subDivStep3           / pre5;
   ```
 
-* The bool variable (including member variables) begin with prefix **`is`**, then the whole is **`smallCamelCased`**.
+* The bool variable (including member variables) begin with prefix is, then the whole is smallCamelCased.
   ```c
   SLboolean isLoopEnabled;
   bool      isFound;
@@ -30,7 +42,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   particle->isActive
   ```
 
-* The singleton variable begin with prefix **`'A'`**, then the whole is **`BigCamelCased`**.
+* The singleton variable begin with prefix 'A', then the whole is BigCamelCased.
   ```c
   extern struct AComponent   AComponent  [1];
   extern struct ADrawable    ADrawable   [1];
@@ -38,14 +50,14 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   extern struct AApplication AApplication[1];
   ```
 
-* The variable of function get out argument begin with prefix **`out`**, then the whole is **`smallCamelCased`**.
+* The variable of function get out argument begin with prefix out, then the whole is smallCamelCased.
   ```c
   void (*OnSaveData)(void**   outSaveData,   int*         outLength);
   void (*Inverse)   (Matrix4* matrix4,       Matrix4*     outInverse);
   void Init         (int      valueTypeSize, ArrayIntMap* outArrayIntMap);
   ```
 
-* The variable of function pointer use **`BigCamelCased`**.
+* The variable of function pointer use BigCamelCased.
   ```c
   typedef struct
   {
@@ -66,8 +78,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
 
 
 ## Goto Label Naming
-
-* The goto label tag use **`BigCamelCased`**. But goto label address use common variable rule.
+* The goto label tag use BigCamelCased. But goto label address use common variable rule.
   ```c
   goto ParseArrayEnd;
   goto ParseObjectEnd;
@@ -77,7 +88,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   ```
 
 ## Enum Naming
-* The enum use **`BigCamelCased`**, and must has prefix separated by **`'_'`**.
+* The enum use BigCamelCased, and must has prefix separated by '_'.
   ```c
   enum
   {
@@ -113,11 +124,11 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   InputTouchType;
   ```
 
-* The typedef enum use **`BigCamelCased`**.
+* The typedef enum use BigCamelCased.
 
 ## Function Naming
 
-* The global function and global inline function use **`BigCamelCased`**, and must has prefix separated by **`'_'`**.
+* The global function and global inline function use BigCamelCased, and must has prefix separated by '_'.
   ```c
   extern void         Application_Main        ();
   static inline void  AApplication_AppendChild(Component* child);
@@ -125,42 +136,42 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   static inline float AMath_Random            ();
   ```
 
-* The local function and local inline function use **`BigCamelCased`**;
+* The local function and local inline function use BigCamelCased;
   ```c
   static void         LoadingRun    (Coroutine* coroutine);
   static inline float GetWorldScaleY(Drawable*  drawable);
   ```
 
-* The typedef function use **`BigCamelCased`**, and must has prefix.
+* The typedef function use BigCamelCased, and must has prefix.
   ```c
   typedef float (*TweenActionValueOnGet)(void*      target);
   typedef void  (*TweenActionValueOnSet)(void*      target, float value);
   typedef void  (*CoroutineRun)         (Coroutine* coroutine);
   ```
 
-* The function operation may not succeed and return the flag result, begin with prefix **`Try`**, then the whole is **`BigCamelCased`**.
+* The function operation may not succeed and return the flag result, begin with prefix Try, then the whole is BigCamelCased.
   ```c
   void* (*TryPut)   (ArrayIntMap* arrayIntMap, intptr_t key, void* valuePtr);
   bool  (*TryRemove)(ArrayIntMap* arrayIntMap, intptr_t key);
   ```
 
-* The function return boolean which is operation purpose, begin with prefix **`Is`** or **`Test`** or **`Check`** , then the whole is **`BigCamelCased`**.
+* The function return boolean which is operation purpose, begin with prefix Is or Test or Check , then the whole is BigCamelCased.
   ```c
   bool (*IsContains)         (ArrayIntSet*  arrayIntSet, intptr_t element);
   bool (*TestPolygonPoint)   (Array(float)* vertexArr,   float x, float y);
   bool ADrawable_CheckVisible(Drawable*     drawable);
   ```
 
-* The function named **`Release`**, means free struct members memory space.
+* The function named Release, means free struct members memory space.
 
-* The function begin with prefix **`Create`**, means return malloc pointer, so for delete first **`Release`** and then **`free`** it.
+* The function begin with prefix Create, means return malloc pointer, so for delete first Release and then free it.
   ```c
   ArrayList* (*Create)            (int elementTypeSize);
   ArrayList* (*CreateWithSize)    (int elementTypeSize, int size);
   ArrayList* (*CreateWithCapacity)(int elementTypeSize, int capacity);
   ```
 
-* The function begin with prefix **`Init`**, means pointer members memory on stack, so just **`Release`** for delete.
+* The function begin with prefix Init, means pointer members memory on stack, so just Release for delete.
   ```c
   void (*Init)            (int elementTypeSize, ArrayList*               outArrayList);
   void (*InitWithSize)    (int elementTypeSize, int size,     ArrayList* outArrayList);
@@ -168,23 +179,23 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   ```
 
 ## Struct Naming
-* The struct or typedef struct, use **`BigCamelCased`**.
+* The struct or typedef struct, use BigCamelCased.
 
 ## Macro Naming
-* The head define macro, use **`upper case words`** separated by **`'_'`** and end with **`'H'`**.
+* The head define macro, use upper case words separated by '_' and end with 'H'.
   ```c
   #ifndef STYLE_GUIDE_H
   #define STYLE_GUIDE_H
   ```
 
-* The macro without parameters, use **`upper case words`** case words separated by **`'_'`**.
+* The macro without parameters, use upper case words case words separated by '_'.
   ```c
   #define MATH_PI  3.141592653589793
   #define MATH_2PI 6.283185307179586
   #define MATH_PI2 1.570796326794897
   ```
 
-* The macro with parameters, use **`BigCamelCased`**, and must has prefix separated by **`'_'`**.
+* The macro with parameters, use BigCamelCased, and must has prefix separated by '_'.
   ```c
   // not aligned brackets, because macro rules limit
   #define AMath_Min(x, y) 
@@ -193,31 +204,26 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   ```
 
 ## Others Naming
-* The **`file name`**, **`folder name`**, **`resource name`**, use **`BigCamelCased`**.
+* The file name, folder name, resource name, use BigCamelCased.
 
   
-
----------------------------------------------------------------------------------------------------
-  
-
-
 ## Format
-* Use **`space`** key indent, **`not tab`** key.
-* One line **`max 120`** chars.
-* The **`'{'`** and **`'}'`** in separate line.
+* Use space key indent, not tab key.
+* One line max 120 chars.
+* The '{' and '}' in separate line.
   ```c
   {
     // '{' and '}' have the same rights !
   }
   ```
 
-* The **`if`**, **`while`**, **`for`**, **`switch`**, must have **`'{'`** and **`'}'`**.
-* The **`if`**, **`while`**, **`for`**, **`switch`**, **`one space`** with **`()`**.
-* The **`operator`** at least one **`space`** on both sides.
+* The if, while, for, switch, must have '{' and '}'.
+* The if, while, for, switch, one space with ().
+* The operator at least one space on both sides.
   ```c
   vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX)
   ```
-* The between **`'{'`** and **`'}'`** use **`4 spaces indent`**;
+* The between '{' and '}' use 4 spaces indent;
   ```c
   void function()
   {
@@ -240,7 +246,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   }
   ```
 
-* The **`case`** **`4 spaces indent, and `** **`break`** **`4 spaces indent`** in switch case.
+* The case 4 spaces indent, and  break 4 spaces indent in switch case.
   ```c
   switch (111)
   {
@@ -254,7 +260,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   }
   ```
 
-* Empty **`two lines`** between **`function`** and **`block comment`** and **`parameter macro define`** and  **`type define`** and **`different define`**.
+* Empty two lines between function and block comment and parameter macro define and type define and different define.
   ```c
   ...
 
@@ -272,9 +278,9 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
 
 
   /*
-  --------------
+  ----------------------------------------------------------------------------------------------------
   block comment
-  --------------
+  ----------------------------------------------------------------------------------------------------
   */
 
 
@@ -290,7 +296,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   ...
   ```
 
-* Empty **`two lines`** or **`no line`** between **`type define`**.
+* Empty two lines or no line between type define.
   ```c
   ...
 
@@ -316,7 +322,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   ...
   ```
 
-* Empty **`one line`** or **`no line`** between struct property.
+* Empty one line or no line between struct property.
   ```c
   struct  Drawable
   {
@@ -333,7 +339,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   }
   ```
 
-* Empty **`one line`** or **`no line`** between **`#include`** and **`no parameter macro define`**.
+* Empty one line or no line between #include and no parameter macro define.
   ```c
   #include <stdbool.h>
   #include <string.h>
@@ -349,7 +355,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   #define PLATFORM_TARGET  PLATFORM_ANDROID
   ```
 
-* The **`split line`** in function body empty **`one line`** else empty **`two lines`**.
+* The split line in function body empty one line else empty two lines.
   ```c
   // this is split line
   //--------------------------------------------------------------------------------------------------
@@ -374,8 +380,8 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   }
   ```
 
-* Empty **`one line`** between **`code block`** or **`regional code`** in function body.
-* The **`macro condition`** and **`goto label tag`** **`no indent`**.
+* Empty one line between code block or regional code in function body.
+* The macro condition and goto label tag no indent.
   ```c
   typedef struct
   {
@@ -403,7 +409,7 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   }
   ``` 
 
-* In **`macro condition`**, if content **`no indent`** empty **`one line`** relative to **`macro condition`**, else **`no space`**.
+* In macro condition, if content no indent empty one line relative to macro condition, else no space.
   ```c
   #ifdef APP_DEBUG
 
@@ -418,15 +424,13 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   ```
 
 
-* In **`code block`** or **`regional code`**  vertical alignment.
+* In code block or regional code  vertical alignment.
   ```c
   Look all examples above, and will feel it.
   ```
 
----------------------------------------------------------------------------------------------------
-  
 ## Code Comment
-* Outside function body use **`/***/`**, and first letter upper case.
+* Outside function body use '/***/', and first letter upper case.
   ```c
   /**
    * Comment struct
@@ -445,8 +449,8 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   }
   ```
 
-* In function body, use **`//`**, and first letter lower case.
-* The comment **`code block`** or **`regional code`**, first letter upper case:
+* In function body, use '//', and first letter lower case.
+* The comment code block or regional code, first letter upper case:
   ```c
   /*
   ----------------------------------------------------------------------------------------------------
@@ -455,21 +459,14 @@ The basic use **`CamelCased`**, this is **`BigCamelCased`**, this is **`smallCam
   */
   ```
 
----------------------------------------------------------------------------------------------------
-  
 ## Other Rules
-* The **`parameter macro`**, only when inline function not working to use.
+* The parameter macro, only when inline function not working to use.
    * such as shortcut parameters of function call.
    * such as macro specific functionality.
    * such as generic parameter.
    * such as varargs.
 
 * Do not use 0 or 1 as boolean value, non-boolean value use conditional expressions in conditional judgments.
-* The **`const`** variable is not modified in both user and implementor. Can not define **`const`** in **`.h`** file and modified in **`.c`** file.
-
-
-  
-#
-  
+* The const variable is not modified in both user and implementor. Can not define const in .h file and modified in .c file.
 
 > _**Follow the style, Get the power !**_
