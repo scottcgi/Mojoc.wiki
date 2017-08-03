@@ -8,7 +8,7 @@ Mojoc strictly follow this code style to ensure the C code readability and unifo
 * [Struct Naming](#struct-naming)
 * [Macro Naming](#macro-naming)
 * [Others Naming](#others-naming)
-* [Format](#format)
+* [Code Format](#code-format)
 * [Code Comment](#code-comment)
 * [Other Rules](#other-rules)
 
@@ -205,7 +205,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 * The file name, folder name, resource name, use BigCamelCased.
 
 
-## Format
+## Code Format
 * Use space key indent, not tab key.
 * One line max 120 chars.
 * The '{' and '}' in separate line.
