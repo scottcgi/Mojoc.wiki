@@ -1,6 +1,6 @@
 Mojoc strictly follow this code style to ensure the C code readability and uniformity. This code style is important to understand how Mojoc works.
 
-* [Naming](#naming)
+* [Basic Naming](#basic-naming)
 * [Variable Naming](#variable-naming)
 * [Goto Label Naming](#goto-label-naming)
 * [Enum Naming](#enum-naming)
@@ -12,7 +12,7 @@ Mojoc strictly follow this code style to ensure the C code readability and unifo
 * [Code Comment](#code-comment)
 * [Other Rules](#other-rules)
 
-## Naming
+## Basic Naming
 The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 
 ## Variable Naming
@@ -78,6 +78,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 
 ## Goto Label Naming
 * The goto label tag use BigCamelCased. But goto label address use common variable rule. 
+
   ```c
   goto ParseArrayEnd;
   goto ParseObjectEnd;
@@ -457,10 +458,10 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 
 ## Other Rules
 * The parameter macro, only when inline function not working to use.
-   * such as shortcut parameters of function call.
-   * such as macro specific functionality.
-   * such as generic parameter.
-   * such as varargs.
+  * such as shortcut parameters of function call.
+  * such as macro specific functionality.
+  * such as generic parameter.
+  * such as varargs.
 
 * Do not use 0 or 1 as boolean value, non-boolean value use conditional expressions in conditional judgments.
 * The const variable is not modified in both user and implementor. Can not define const in .h file and modified in .c file.
