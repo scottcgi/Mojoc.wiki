@@ -16,7 +16,6 @@ Mojoc strictly follow this code style to ensure the C code readability and unifo
 The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 
 ## Variable Naming
-
 * The common variable use smallCamelCased.
     ```c
     int               keyLength;
@@ -78,7 +77,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 
 
 ## Goto Label Naming
-* The goto label tag use BigCamelCased. But goto label address use common variable rule.
+* The goto label tag use BigCamelCased. But goto label address use common variable rule. 
   ```c
   goto ParseArrayEnd;
   goto ParseObjectEnd;
@@ -127,7 +126,6 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 * The typedef enum use BigCamelCased.
 
 ## Function Naming
-
 * The global function and global inline function use BigCamelCased, and must has prefix separated by '_'.
   ```c
   extern void         Application_Main        ();
@@ -206,7 +204,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 ## Others Naming
 * The file name, folder name, resource name, use BigCamelCased.
 
-  
+
 ## Format
 * Use space key indent, not tab key.
 * One line max 120 chars.
@@ -278,9 +276,9 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 
 
   /*
-  ----------------------------------------------------------------------------------------------------
+  ---------------
   block comment
-  ----------------------------------------------------------------------------------------------------
+  ---------------
   */
 
 
@@ -358,13 +356,12 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 * The split line in function body empty one line else empty two lines.
   ```c
   // this is split line
-  //--------------------------------------------------------------------------------------------------
-
+  //--------------------
 
   void function1();
 
 
-  //--------------------------------------------------------------------------------------------------
+  //--------------------
   
 
   void function2();
@@ -374,8 +371,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   {
       int a;
 
-      //--------------------------------------------------------------------------------------------------
- 
+      //---------------- 
       int b;
   }
   ```
@@ -453,9 +449,9 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 * The comment code block or regional code, first letter upper case:
   ```c
   /*
-  ----------------------------------------------------------------------------------------------------
+  --------------------------------------------
     This is means comment few blocks of code
-  ----------------------------------------------------------------------------------------------------
+  --------------------------------------------
   */
   ```
 
@@ -469,4 +465,5 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 * Do not use 0 or 1 as boolean value, non-boolean value use conditional expressions in conditional judgments.
 * The const variable is not modified in both user and implementor. Can not define const in .h file and modified in .c file.
 
+#
 > _**Follow the style, Get the power !**_
