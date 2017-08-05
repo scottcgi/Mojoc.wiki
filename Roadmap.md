@@ -6,7 +6,7 @@ The roadmap gives the direction of the Mojoc development.
   * Support dynamic Multi-Texture Unit rendering.
   * Use material system control shaders.
   * Use PointSprite for particle system.
-  * Maybe graphics layer compatible with Vulkan, Metal and D3D.:scream:
+  * Maybe graphics layer compatible with Vulkan, Metal and D3D.
    
 * #### Extension
   * Update spine editor runtime to new version. _(Mojoc implements own spine editor runtime)_
