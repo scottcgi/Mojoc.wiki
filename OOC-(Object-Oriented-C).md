@@ -1,9 +1,9 @@
-_Mojoc strictly follow this OOC programing model. This model supports C language to build large and complex projects. Because tailored for C unique features, so this model still keep simple to use and easy to understand._
+Mojoc strictly follow this OOC programing model. This model supports C language to build large and complex projects. Because tailored for C unique features, so this model still keep simple to use and easy to understand.
 
 ## Singleton
-The Singleton pattern is very important to Mojoc. In C language the data and behavior are separated and there is no namespace. The singleton can abstract a group of behavior and give it namespace. This model build a parallel data struct and behavior struct that correspond to the **`class`** of OOP model.
+The Singleton pattern is very important to Mojoc. In C language the data and behavior are separated and there is no namespace. The singleton can abstract a group of behavior and give it namespace. This model build a parallel data struct and behavior struct that correspond to the class of OOP model.
 
-* In **`.h`** file
+* In .h file
   ```c
   struct ADrawable
   {
@@ -13,22 +13,22 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
   extern struct ADrawable ADrawable[1];
   ```
   
-  * The **`ADrawable`** is singleton, global unique.
-  * The **`struct ADrawable`** is type name, **`ADrawable[1]`** is object name.
-  * The **`ADrawable`** object defined as a array, can let it used like a ptr.
+  * The ADrawable is singleton, global unique.
+  * The struct ADrawable is type name, ADrawable[1] is object name.
+  * The ADrawable object defined as a array, can let it used like a ptr.
 
-* In **`.c`** file
+* In .c file
   ```c
   struct ADrawable ADrawable[1] =
   {
   };
   ```
  
-  * Just initialize the singleton **`ADrawable`** object.
+  * Just initialize the singleton ADrawable object.
 
 
 ## Encapsulation
-* In **`.h`** file
+* In .h file
   ```c
   typedef struct Drawable Drawable;  
   struct  Drawable  
@@ -49,13 +49,13 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
   extern ADrawable ADrawable[1]; 
   ```
   
-  * The **`Drawable`** object hold the data.
-  * The **`ADrawable`** object hold the behavior.
-  * The **`Create`** function **`malloc`** the **`Drawable`** memory like **`new`** keyword.
-  * The **`Init`** function initialize **`Drawable`** which memory already exists often in **`stack`**.
+  * The Drawable object hold the data.
+  * The ADrawable object hold the behavior.
+  * The Create function malloc the Drawable memory like new keyword.
+  * The Init function initialize Drawable which memory already exists often in stack.
 
 ## Inheritance
-The inheritance is **`superclass`** struct all datas are embedded in **`subclass`** struct. Then one **`malloc`** can get all memory in inheritance chain, and one **`free`** on subclass object can release all memory in  inheritance chain.
+The inheritance is superclass struct all datas are embedded in subclass struct. Then one malloc can get all memory in inheritance chain, and one free on subclass object can release all memory in  inheritance chain.
 
   ```c
   typedef struct Drawable Drawable;  
@@ -79,11 +79,11 @@ The inheritance is **`superclass`** struct all datas are embedded in **`subclass
   };
   ```
 
-* The **`Drawable`** is **`superclass`**.
-* The **`Sprite`**   is **`subclass`**.
-* The **`drawable[1]`** as array, can let it used like a ptr.
-* In **`ASprite`** function **`Create`** and **`Init`**, indirect call **`ADrawable->Init`** for initialize **`superclass`** memory.
-* In **`C`** there is no limit of inheritance number, the **`subclass`** can inheritance any numbers of **`superclass`**. This is a new angle of abstract.
+* The Drawable is superclass.
+* The Sprite   is subclass.
+* The drawable[1] as array, can let it used like a ptr.
+* In ASprite function Create and Init, indirect call ADrawable->Init for initialize superclass memory.
+* In C there is no limit of inheritance number, the subclass can inheritance any numbers of superclass. This is a new angle of abstract.
 
 #### How to visit subclass from superclass ?
 
@@ -98,12 +98,12 @@ The inheritance is **`superclass`** struct all datas are embedded in **`subclass
 Sprite* sprite = AStruct_GetParent2(drawable, Sprite);
 ```
 
-* First, get the **`superclass offset`** in **`subclass struct`**.
-* Second, get the **`subclass ptr`** from **`superclass ptr`** by **`superclass offset`**.
-* With this ability, we can hold **`superclass ptr`** execute same interface, but different implementation of **`subclass`**. This is **`polymorphism`**.
+* First, get the superclass offset in subclass struct.
+* Second, get the subclass ptr from superclass ptr by superclass offset.
+* With this ability, we can hold superclass ptr execute same interface, but different implementation of subclass. This is polymorphism.
 
 ## Composite
-The **`composite`** is independent struct ptr are embedded in struct .
+The composite is independent struct ptr are embedded in struct .
 
 ```c
 typedef struct Drawable Drawable;  
@@ -113,7 +113,7 @@ struct  Drawable
 }; 
 ```
 
-* The **`parent`** composite into **`Drawable`**, the memory manage by independent **`Create`** and **`Release`** of **`parent`**.
+* The parent composite into Drawable, the memory manage by independent Create and Release of parent.
 
 ## Polymorphism
 
@@ -125,7 +125,7 @@ struct  Drawable
 };  
 ```
 
-* The function **`Draw`** in struct, means different **`Drawable object`** can has own implementation of **`Draw`**.
+* The function Draw in struct, means different Drawable object can has own implementation of Draw.
 
 ```c
 typedef struct  
@@ -156,10 +156,10 @@ for (int i = 0; i < 2; i++)
 }
 ```
 
-* The **`Hero`** and **`Enemy`** implement own **`Draw`** behavior.
+* The Hero and Enemy implement own Draw behavior.
 
 ## Override
-In inheritance chain, usually need to **`override`** superclass function and **`call`** superclass function.
+In inheritance chain, usually need to override superclass function and call superclass function.
 
 ```c
 typedef struct  
@@ -178,7 +178,7 @@ struct ASprite
 extern ASprite ASprite;  
 ```
 
-* If we want to **`override`** Sprite's Draw function, we need to publish **`Draw`** to **`ASprite`**. Then we **`override`** it, that still can call original **`Draw`**.
+* If we want to override Sprite's Draw function, we need to publish Draw to ASprite. Then we override it, that still can call original Draw.
 
 ```c
 typedef struct  
@@ -203,9 +203,9 @@ spriteBatch->sprite->drawable->Draw = SpriteBatchDraw;
 ```
 
 ## Memory
-* **`Release`**, delete struct member ptr memory which composite into struct and **`Create`** by struct self.
-* **`Create`**, **`malloc`** struct memory and delete by **`free`** and **`Release`** if needed.
-* **`Init`**, initialize struct memory and delete by **`Release`** if needed.
+* Release, delete struct member ptr memory which composite into struct and Create by struct self.
+* Create, malloc struct memory and delete by free and Release if needed.
+* Init, initialize struct memory and delete by Release if needed.
 
 ## Samples
 * [Drawable.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Graphics/Draw/Drawable.h)
