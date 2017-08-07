@@ -1,5 +1,14 @@
 Mojoc strictly follow this OOC programing model. This model supports C language to build large and complex projects. Because tailored for C unique features, so this model still keep simple to use and easy to understand.
 
+* [Singleton](#singleton)
+* [Encapsulation](#encapsulation)
+* [Inheritance](#inheritance)
+* [Composite](#composite)
+* [Polymorphism](#polymorphism)
+* [Override](#override)
+* [Memory](#memory)
+* [Samples](#samples)
+
 ## Singleton
 The Singleton pattern is very important to Mojoc. In C language the data and behavior are separated and there is no namespace. The singleton can abstract a group of behavior and give it namespace. This model build a parallel data struct and behavior struct that correspond to the class of OOP model.
 
