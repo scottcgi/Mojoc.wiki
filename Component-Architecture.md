@@ -1,5 +1,10 @@
 Mojoc combines Component-Based, State-Machine, Message-Driven in one structure, which is [Component](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Component.h).
 
+* [Component-Based](#component-based)
+* [State-Machine](#state-machine)
+* [Message-Driven](#message-driven)
+* [Mojoc Component](#mojoc-component)
+
 ## Component-Based
 Here, there is no Entity to manage Components. The Entity function is merged into the Component. So all components build a recursive tree structure. A Component is a minimal reusable structure, and can manage a group of child Components.
 
