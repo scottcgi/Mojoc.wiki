@@ -2,6 +2,7 @@ Mojoc strictly follow this code style to ensure the C code readability and unifo
 
 * [Basic Naming](#basic-naming)
 * [Variable Naming](#variable-naming)
+* [Abbreviated Naming](#abbreviated-naming)
 * [Goto Label Naming](#goto-label-naming)
 * [Enum Naming](#enum-naming)
 * [Function Naming](#function-naming)
@@ -75,6 +76,25 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   TweenActionValueGetSet;
   ```
 
+## Abbreviated Naming
+* The abbreviated words use upper case words or lower case words.
+  ```c
+  typedef struct
+  {
+  }
+  RGB;
+
+
+  RGB rgb;
+  RGB myRGB;
+  RGB rgbDatas[10];
+  RGB myRGBData;
+  
+
+  void SetRGB(RGB* rgb);
+  void RGBSet(RGB* rgb);
+
+  ```
 
 ## Goto Label Naming
 * The goto label tag use BigCamelCased. But goto label address use common variable rule. 
