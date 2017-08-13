@@ -91,8 +91,9 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   RGB myRGBData;
   
 
-  void SetRGB(RGB* rgb);
-  void RGBSet(RGB* rgb);
+  void SetRGB    (RGB* rgb);
+  void RGBSet    (RGB* rgb);
+  void SetRGBData(RGB* rgb);
 
   ```
 
