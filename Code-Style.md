@@ -399,23 +399,9 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   ```
 
 * Empty one line between code block or regional code in function body.
-* The macro condition and goto label tag no indent.
+* The goto label tag no indent.
   ```c
-  typedef struct
-  {
-       Sprite       sprite[1];
-       PhysicsBody* body;
-       Enemy*       enemy;
-       ArrowHitType hitType;
-
-  #ifdef APP_DEBUG
-       Drawable     debugDrawable[1];
-  #endif
-  }
-  Arrow;
-
-
-  void function1()
+  static void Function1()
   { 
        goto Label:
 
@@ -427,17 +413,33 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   ``` 
 
-* In macro condition, if content no indent empty one line relative to macro condition, else no space.
+* In macro condition, indent with relative code.
   ```c
+  typedef struct
+  {
+       Sprite       sprite[1];
+       PhysicsBody* body;
+       Enemy*       enemy;
+       ArrowHitType hitType;
+
+       #ifdef APP_DEBUG
+       Drawable     debugDrawable[1];
+       #endif
+  }
+  Arrow;
+
+  static void Function1()
+  {
+      int a;
+        
+      #ifdef APP_DEBUG
+      int b;
+      #endif
+  }
+
+
   #ifdef APP_DEBUG
-
-  static Drawable debugCollisionBoundingBox[1];
-
-  #endif
-
-
-  #ifdef APP_DEBUG
-      Drawable debugDrawable[1];
+  Drawable debugDrawable[1];
   #endif
   ```
 
