@@ -245,7 +245,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   ```
 * The between '{' and '}' use 4 spaces indent;
   ```c
-  void function()
+  void Function()
   {
       int a;
       int b;
@@ -380,16 +380,16 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   // this is split line
   //--------------------
 
-  void function1();
+  void Function1();
 
 
   //--------------------
   
 
-  void function2();
+  void Function2();
 
 
-  void function3()
+  void Function3()
   {
       int a;
 
@@ -401,7 +401,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 * Empty one line between code block or regional code in function body.
 * The goto label tag no indent.
   ```c
-  static void Function1()
+  static void Function()
   { 
        goto Label:
 
@@ -428,7 +428,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   Arrow;
 
-  static void Function1()
+  void Function()
   {
       int a;
         
