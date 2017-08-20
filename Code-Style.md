@@ -413,7 +413,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   ``` 
 
-* In macro condition, indent is consistent with the relevant code.
+* In macro condition, indent with the relevant code.
   ```c
   typedef struct
   {
