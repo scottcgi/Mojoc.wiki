@@ -1,2 +1,1 @@
-_**Welcome to the Mojoc wiki**_ :smile:    
-**`More documents will be written here ... `**
+_**Welcome to the Mojoc wiki**_
