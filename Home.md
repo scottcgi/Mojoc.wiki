@@ -32,5 +32,4 @@ Understanding source code.
 * [Component Architecture](https://github.com/scottcgi/Mojoc/wiki/Component-Architecture) is code architecture support gameplay logic. Sample [code](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed/Code) reflecting this function.
 
 ## Step 4.
-More details [Main Features](https://github.com/scottcgi/Mojoc/wiki/Main-Features) are introduced the engine modules and functions of each code file.
-
+[Code Details](https://github.com/scottcgi/Mojoc/wiki/Code-Details) are introduced the engine modules and functions of each code file. Through this can understand all the code of Mojoc.
