@@ -28,7 +28,7 @@ The AndroidStudio and XCode already config sample source code reference [engine 
 Understanding source code.
 
 * [Code Style](https://github.com/scottcgi/Mojoc/wiki/Code-Style) is unified code writing style, all source code following.
-* [OOC (Object Oriented C)](https://github.com/scottcgi/Mojoc/wiki/OOC-(Object-Oriented-C)) is very important abstract ability of OOP(Object Oriented Programming) model about C language. This is extremely lightweight OOC model, very easy to understanding and using. Under this rules make C language can build complex project that organize and reuse large amounts of code.
+* [OOC (Object Oriented C)](https://github.com/scottcgi/Mojoc/wiki/OOC-(Object-Oriented-C)) is OOP(Object Oriented Programming) model of C language. This is extremely lightweight OOC model, very easy to understanding and using. Under this rules make C language can build complex project that organize and reuse large amounts of code.
 * [Component Architecture](https://github.com/scottcgi/Mojoc/wiki/Component-Architecture) is code architecture support gameplay logic. Sample [code](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed/Code) reflecting this function.
 
 ## Step 4.
