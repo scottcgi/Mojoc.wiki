@@ -35,4 +35,4 @@ Understanding source code.
 [Code Details](https://github.com/scottcgi/Mojoc/wiki/Code-Details) are introduced the engine modules and functions of each code file. Through this can understand all the code of Mojoc.
 
 ## Step 5.
-The sample [Super Little Red](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed) give an aspect of using Mojoc. Modify and debug the source code helps understand all aspects of Mojoc.
+The sample [Super Little Red](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed) give an aspect of using Mojoc. Modify and debug the source code helps understand all about Mojoc.
