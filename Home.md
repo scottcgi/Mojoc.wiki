@@ -8,3 +8,28 @@ Get the source code, have three options.
 * Download released version [https://github.com/scottcgi/Mojoc/releases](https://github.com/scottcgi/Mojoc/releases)
 
 ## Step 2.
+Running samples, [Super Little Red](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed), playing on phone.
+
+  * [IOS Folder](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed/IOS) is XCode project that all set up well, just open it with XCode. The only thing need to be set is switch Mojoc platform macro in [Platform.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Toolkit/Platform/Platform.h).
+    ```c
+    #define PLATFORM_TARGET PLATFORM_IOS
+    ```
+
+  * [Android Folder](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed/Android) is AndroidStudio project that all set up well, just open it with AndroidStudio. The only thing need to be set is switch Mojoc platform macro in [Platform.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Toolkit/Platform/Platform.h).
+    ```c
+    #define PLATFORM_TARGET PLATFORM_ANDROID
+    ```
+
+  * [Code Folder](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed/Code) is sample code shared between android and ios.
+
+The AndroidStudio and XCode already config sample source code reference [engine code](https://github.com/scottcgi/Mojoc/tree/master/Engine). So any engine code changes will present in sample game.
+
+## Step 3.
+Understanding source code.
+
+* [Code Style](https://github.com/scottcgi/Mojoc/wiki/Code-Style) is unified code writing, all sources code are following.
+* [OOC (Object Oriented C)](https://github.com/scottcgi/Mojoc/wiki/OOC-(Object-Oriented-C)) is very important abstract ability of OOP(Object Oriented Programming) about C language. This is extremely lightweight OOC model, very easy to understanding and using. Under this rules make Mojoc can build complex project that organize and reuse large amounts of code.
+* [Component Architecture](https://github.com/scottcgi/Mojoc/wiki/Component-Architecture) is code architecture support gameplay logic. Sample [code](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed/Code) reflecting this function.
+
+## Step 4.
+More details [Main Features](https://github.com/scottcgi/Mojoc/wiki/Main-Features) are introduced the engine modules and functions of each code file.
