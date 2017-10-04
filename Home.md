@@ -27,9 +27,12 @@ The AndroidStudio and XCode already config sample source code reference [engine 
 ## Step 3.
 Understanding source code.
 
-* [Code Style](https://github.com/scottcgi/Mojoc/wiki/Code-Style) is unified code writing, all sources code are following.
+* [Code Style](https://github.com/scottcgi/Mojoc/wiki/Code-Style) is unified code writing style, all source code following.
 * [OOC (Object Oriented C)](https://github.com/scottcgi/Mojoc/wiki/OOC-(Object-Oriented-C)) is very important abstract ability of OOP(Object Oriented Programming) about C language. This is extremely lightweight OOC model, very easy to understanding and using. Under this rules make Mojoc can build complex project that organize and reuse large amounts of code.
 * [Component Architecture](https://github.com/scottcgi/Mojoc/wiki/Component-Architecture) is code architecture support gameplay logic. Sample [code](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed/Code) reflecting this function.
 
 ## Step 4.
 [Code Details](https://github.com/scottcgi/Mojoc/wiki/Code-Details) are introduced the engine modules and functions of each code file. Through this can understand all the code of Mojoc.
+
+## Step 5.
+The sample [Super Little Red](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed) give an aspect of using Mojoc. Modify and debug the source code helps understand all aspects of Mojoc.
