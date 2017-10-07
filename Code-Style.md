@@ -229,44 +229,35 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 
 ## Code Format
 * Use space key indent, not tab key.
-* One line max 120 chars.
-* The '{' and '}' in separate line.
+* Use 4 spaces indent;
+* The '{' and '}' vertical alignment.
   ```c
   {
-    // '{' and '}' have the same rights !
+    // vertical alignment
   }
   ```
 
-* The if, while, for, switch, must have '{' and '}'.
-* The if, while, for, switch, one space with ().
+* The '(' and ')' if need to wrap, then vertical alignment.
+  ```c
+  AMath_Max
+  (
+      animationData->duration,
+      AArray_Get
+      (
+          deformTimeline->frameArr,
+          deformTimeline->frameArr->length - 1,
+          float
+      )
+  );
+  ```
+
+* The if, while, for, switch, must have '{' and '}', and one space with ()
 * The operator at least one space on both sides.
   ```c
   vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX)
   ```
-* The between '{' and '}' use 4 spaces indent;
-  ```c
-  void Function()
-  {
-      int a;
-      int b;
-  }
 
-
-  struct A
-  {
-      int a;
-      int b;
-  }
-
-
-  if (condition)
-  {
-      int a;
-      int b;
-  }
-  ```
-
-* The case 4 spaces indent, and  break 4 spaces indent in switch case.
+* The case 4 spaces indent, and break 4 spaces indent in switch case.
   ```c
   switch (111)
   {
@@ -280,7 +271,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   ```
 
-* Empty two lines between function and block comment and parameter macro define and type define and different define.
+* Empty two lines between function and type define.
   ```c
   ...
 
@@ -316,66 +307,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   ...
   ```
 
-* Empty two lines or no line between type define.
-  ```c
-  ...
-
-
-  struct
-  {
-    
-  }
-  TweenActionValue;
-
-
-  typedef struct TweenAction TweenAction;
-  typedef void   (*TweenActionOnComplete)(TweenAction* action);
-
-
-  struct
-  {
-    
-  }
-  TweenActionValue;
-
-
-  ...
-  ```
-
-* Empty one line or no line between struct property.
-  ```c
-  struct  Drawable
-  {
-      UserData  userData[1];
-
-      float     width;
-      float     height;
-
-      Drawable* parent;
-
-      float     positionX;
-      float     positionY;
-      float     positionZ;
-  }
-  ```
-
-* Empty one line or no line between #include and no parameter macro define.
-  ```c
-  #include <stdbool.h>
-  #include <string.h>
-
-  #include "Engine/Graphics/OpenGL/MeshDefine.h"
-  #include "Engine/Toolkit/Utils/Array.h"
-  #include "Engine/Graphics/OpenGL/Texture.h"
-
-
-  #define PLATFORM_ANDROID 0
-  #define PLATFORM_IOS     1
-
-  #define PLATFORM_TARGET  PLATFORM_ANDROID
-  ```
-
-* The split line in function body empty one line else empty two lines.
+* Use split line.
   ```c
   // this is split line
   //--------------------
@@ -394,21 +326,24 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
       int a;
 
       //---------------- 
+
       int b;
   }
   ```
 
-* Empty one line between code block or regional code in function body.
-* The goto label tag no indent.
+* The goto label indent with the relevant code.
   ```c
   static void Function()
   { 
        goto Label:
 
+       Label1:
        int a;
+
+       Label2:
        int b;
 
-  Label:
+       Label3:
        int c;
   }
   ``` 
