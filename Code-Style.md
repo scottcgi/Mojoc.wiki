@@ -369,7 +369,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   ``` 
 
-* In macro condition, indent with the current line.
+* The conditional compile, indent with the current line.
   ```c
   typedef struct
   {
@@ -406,7 +406,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   ```
 
 ## Code Comment
-* Outside function body use '/***/'.
+* Outside function body use “/***/”.
   ```c
   /**
    * Comment struct
@@ -425,7 +425,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   ```
 
-* In function body use '//'.
+* In function body use “//”.
 * Comment code block or multiline code.
   ```c
   /*
