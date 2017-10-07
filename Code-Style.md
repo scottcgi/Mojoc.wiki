@@ -249,6 +249,17 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
           float
       )
   );
+
+  static void ReadAnimationDeform
+  (
+      SkeletonData*          skeletonData,
+      JsonObject*            jsonDeform,
+      SkeletonAnimationData* animationData,
+      ArrayList*             skeletonTimelineArr
+  )
+  {
+     // ...
+  }
   ```
 
 * The if, while, for, switch, must have '{' and '}', and one space with ()
@@ -271,43 +282,51 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   ```
 
-* Empty two lines between function and type define.
+* Empty two lines between function and others.
   ```c
-  ...
+  static int a = 100;
 
-  
-  static inline void Function1()
+
+  static void Function1()
   {
-      
   }
 
 
-  static void Function2()
+  static inline void Function2()
   {
-      
+  }
+
+ 
+  struct A
+  {
   }
 
 
-  /*
-  ---------------
-  block comment
-  ---------------
-  */
-
-
-  #define Array(elementType) Array
-
-
-  struct 
-  {
-    
-  }
-
-
-  ...
   ```
 
-* Use split line.
+* Empty two lines between different contents.
+  ```c
+
+
+  typedef float (*Function)(void* target);
+
+
+  struct A
+  {
+  }
+
+
+  struct B
+  {
+  }
+
+
+  extern struct B B[1];
+
+
+  ```
+
+* Use split line divide different logic contents.
   ```c
   // this is split line
   //--------------------
@@ -379,13 +398,13 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   ```
 
 
-* In code block or regional code  vertical alignment.
+* In code block or regional code try vertical alignment.
   ```c
   Look all examples above, and will feel it.
   ```
 
 ## Code Comment
-* Outside function body use '/***/', and first letter upper case.
+* Outside function body use '/***/'.
   ```c
   /**
    * Comment struct
@@ -404,8 +423,8 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   ```
 
-* In function body, use '//', and first letter lower case.
-* The comment code block or regional code, first letter upper case:
+* In function body, use '//'.
+* The comment code block or regional code.
   ```c
   /*
   --------------------------------------------
