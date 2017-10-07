@@ -199,7 +199,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   ```
 
 ## Struct Naming
-* The struct or typedef struct, use BigCamelCased.
+* The struct (union) or typedef struct (union), use BigCamelCased.
 
 ## Macro Naming
 * The head define macro, use upper case words separated by '_' and end with 'H'.
