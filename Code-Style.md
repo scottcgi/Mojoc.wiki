@@ -282,10 +282,8 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   ```
 
-* Empty two lines between function and others.
+* Empty two lines around functions.
   ```c
-
-
   static int a = 100;
 
 
@@ -302,15 +300,16 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   struct A
   {
   }
-
-
   ```
 
 * Empty two lines between different contents.
   ```c
+  #include "AAA.h"
+  #include "BBB.h"
 
 
-  typedef float (*Function)(void* target);
+  typedef float (*Function1)(void* target);
+  typedef float (*Function2)();
 
 
   struct A
@@ -328,10 +327,11 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 
   ```
 
-* Use split line divide different logic contents.
+* Use split line to separate different logical related contents.
   ```c
   // this is split line
   //--------------------
+
 
   void Function1();
 
@@ -352,7 +352,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   ```
 
-* The goto label indent with the relevant code.
+* The goto label indent with the current line.
   ```c
   static void Function()
   { 
@@ -369,7 +369,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   ``` 
 
-* In macro condition, indent with the relevant code.
+* In macro condition, indent with the current line.
   ```c
   typedef struct
   {
@@ -400,9 +400,9 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   ```
 
 
-* In code block or regional code try vertical alignment.
+* In code block try vertical alignment.
   ```c
-  Look all examples above, and will feel it.
+  Look all examples above, will feel it.
   ```
 
 ## Code Comment
@@ -425,8 +425,8 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   ```
 
-* In function body, use '//'.
-* The comment code block or regional code.
+* In function body use '//'.
+* Comment code block or multiline code.
   ```c
   /*
   --------------------------------------------
