@@ -262,7 +262,7 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   }
   ```
 
-* The if, while, for, switch, must have '{' and '}', and one space with ()
+* The if, while, for, switch, must have "{}", and one space with "()".
 * The operator at least one space on both sides.
   ```c
   vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX)
