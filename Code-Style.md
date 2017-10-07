@@ -284,6 +284,8 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 
 * Empty two lines between function and others.
   ```c
+
+
   static int a = 100;
 
 
