@@ -68,6 +68,10 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   ApplicationCallbacks;
 
 
+  typedef float (*TweenActionValueOnGet)(void* target);
+  typedef void  (*TweenActionValueOnSet)(void* target, float value);
+
+
   typedef struct
   {
       TweenActionValueOnGet OnGet;
@@ -169,13 +173,13 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
   typedef void  (*CoroutineRun)         (Coroutine* coroutine);
   ```
 
-* The function operation may not succeed and return the flag result, begin with prefix Try, then the whole is BigCamelCased.
+* The function operation may not succeed and return the flag result, begin with prefix “Try”, then the whole is BigCamelCased.
   ```c
   void* (*TryPut)   (ArrayIntMap* arrayIntMap, intptr_t key, void* valuePtr);
   bool  (*TryRemove)(ArrayIntMap* arrayIntMap, intptr_t key);
   ```
 
-* The function return boolean which is operation purpose, begin with prefix Is or Test or Check , then the whole is BigCamelCased.
+* The function return boolean which is operation purpose, begin with prefix “Is” or “Test” or “Check” , then the whole is BigCamelCased.
   ```c
   bool (*IsContains)         (ArrayIntSet*  arrayIntSet, intptr_t element);
   bool (*TestPolygonPoint)   (Array(float)* vertexArr,   float x, float y);
@@ -184,14 +188,14 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 
 * The function named Release, means free struct members memory space.
 
-* The function begin with prefix Create, means return malloc pointer, so for delete first Release and then free it.
+* The function begin with prefix “Create”, means return malloc pointer, so for delete first Release and then free it.
   ```c
   ArrayList* (*Create)            (int elementTypeSize);
   ArrayList* (*CreateWithSize)    (int elementTypeSize, int size);
   ArrayList* (*CreateWithCapacity)(int elementTypeSize, int capacity);
   ```
 
-* The function begin with prefix Init, means pointer members memory on stack, so just Release for delete.
+* The function begin with prefix “Init”, means pointer members memory on stack, so just Release for delete.
   ```c
   void (*Init)            (int elementTypeSize, ArrayList*               outArrayList);
   void (*InitWithSize)    (int elementTypeSize, int size,     ArrayList* outArrayList);
@@ -217,7 +221,6 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 
 * The macro with parameters, use BigCamelCased, and must has prefix separated by '_'.
   ```c
-  // not aligned brackets, because macro rules limit
   #define AMath_Min(x, y) 
   #define AStruct_GetParent2(memberPtr, structType)
   #define ACoroutine_YieldFrames(waitFrames)
@@ -230,6 +233,12 @@ The basic use CamelCased, this is BigCamelCased, this is smallCamelCased.
 ## Code Format
 * Use space key indent, not tab key.
 * Use 4 spaces indent;
+* The pointer '*' on type name side.
+  ```c
+  int*  p1;
+  int** p2 = &p1;
+  void* Function(char* str);
+  ```
 * The '{' and '}' vertical alignment.
   ```c
   {
