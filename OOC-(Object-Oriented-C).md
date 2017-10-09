@@ -38,6 +38,7 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
  
   static void Init(Drawable* outDrawable)
   {
+      // init outDrawable
   }
 
 
