@@ -16,6 +16,8 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
   ```c
   struct ADrawable
   {
+      Drawable* (*Create)();  
+      void      (*Init)  (Drawable* outDrawable);
   };
 
 
@@ -28,8 +30,22 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
 
 * In .c file
   ```c
+  static Drawable* Create)()
+  {
+      return (Drawable*) malloc(sizeof(Drawable));
+  }
+
+
+ 
+  static void Init(Drawable* outDrawable)
+  {
+  }
+
+
   struct ADrawable ADrawable[1] =
   {
+      Create,  
+      Init,
   };
   ```
  
