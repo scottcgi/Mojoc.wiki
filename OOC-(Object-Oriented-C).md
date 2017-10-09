@@ -35,7 +35,6 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
       return (Drawable*) malloc(sizeof(Drawable));
   }
 
-
  
   static void Init(Drawable* outDrawable)
   {
