@@ -30,7 +30,7 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
 
 * In .c file
   ```c
-  static Drawable* Create)()
+  static Drawable* Create()
   {
       return (Drawable*) malloc(sizeof(Drawable));
   }
