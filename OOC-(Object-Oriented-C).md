@@ -77,10 +77,10 @@ The Singleton pattern is very important to Mojoc. In C language the data and beh
   * The Drawable object hold the data.
   * The ADrawable object hold the behavior.
   * The Create function malloc the Drawable memory like new keyword.
-  * The Init function initialize Drawable which memory already exists often in stack.
+  * The Init function initialize Drawable which memory already exists, often in stack or in superclass memory.
 
 ## Inheritance
-The inheritance is superclass struct all datas are embedded in subclass struct. Then one malloc can get all memory in inheritance chain, and one free on subclass object can release all memory in  inheritance chain.
+The inheritance is superclass struct all datas are embedded in subclass struct. Then one malloc can get all memory in inheritance chain, and one free on subclass object can release all memory in inheritance chain.
 
   ```c
   typedef struct Drawable Drawable;  
