@@ -44,7 +44,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   particle->isActive
   ```
 
-* The singleton variable begin with prefix `'A'`, then the whole is `BigCamelCased`.
+* The singleton variable begin with prefix `A`, then the whole is `BigCamelCased`.
   ```c
   extern struct AComponent   AComponent  [1];
   extern struct ADrawable    ADrawable   [1];
@@ -118,7 +118,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Enum Naming
 
-* The enum use `BigCamelCased`, and must has prefix separated by `'_'`.
+* The enum use `BigCamelCased`, and must has prefix separated by `_`.
   ```c
   enum
   {
@@ -132,8 +132,10 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
       CollisionGroup_HeroBody   = 1,
       CollisionGroup_HeroAttack = 1 << 1,
   };
+  ```
 
-
+* The typedef enum use `BigCamelCased`, and must has prefix separated by `_`.
+  ```c
   typedef enum
   {
       FontTextAlignment_HorizontalLeft,
@@ -154,11 +156,9 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   InputTouchType;
   ```
 
-* The typedef enum use `BigCamelCased`.
-
 ## Function Naming
 
-* The global function and global inline function use `BigCamelCased`, and must has prefix separated by `'_'`.
+* The global function and global inline function use `BigCamelCased`, and must has prefix separated by `_`.
   ```c
   extern void         Application_Main        (void);
   static inline void  AApplication_AppendChild(Component* child);
@@ -192,33 +192,42 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   bool ADrawable_CheckVisible(Drawable*     drawable);
   ```
 
-* The function begin with prefix `Release`, means free struct members memory space, then the pointer need to free manually.
+* The function begin with prefix `Release`, means free struct members memory space, after then the pointer needs to be freed manually.
   ```c
   void (*Release)    (Mesh* mesh);
-  void (*Release)    (ArrayIntSet* arrayIntSet);
   void (*ReleaseQuad)(DrawAtlas* drawAtlas, SubMesh* subMesh);
   ```
 
-* The function named 'Destroy', means free struct members and self memory space.
+* The function begin with prefix `Destroy`, means free struct members and self memory space, after then the pointer cannot be used.
+  ```c
+  void (*Destroy)(void);
+  void (*Destroy)(Texture* texture);
+  ```
 
-* The function begin with prefix `Create`, means return malloc pointer, so for delete first `Release` and then `free` it.
+* The function begin with prefix `Create`, means return malloc pointer, so `Release` and `free` or `Destroy` for delete.
   ```c
   ArrayList* (*Create)            (int elementTypeSize);
   ArrayList* (*CreateWithSize)    (int elementTypeSize, int size);
   ArrayList* (*CreateWithCapacity)(int elementTypeSize, int capacity);
   ```
 
-* The function begin with prefix `Init`, means pointer members memory on stack, so just `Release` for delete.
+* The function begin with prefix `Init`, means pointer members memory on stack, so `Release` or `Destroy` for delete.
   ```c
   void (*Init)            (int elementTypeSize, ArrayList*               outArrayList);
   void (*InitWithSize)    (int elementTypeSize, int size,     ArrayList* outArrayList);
   void (*InitWithCapacity)(int elementTypeSize, int capacity, ArrayList* outArrayList);
   ```
 
+* The function if no args then type `void` arg.
+  ```c
+  Drawable*          (*Create)      (void);
+  int                (*GetDrawCalls)(void);
+  struct ATweenTool* (*AddAction)   (void);
+  ```
 
 ## Struct Naming
 
-* The struct (union) or typedef struct (union), use BigCamelCased.
+* The struct (union) or typedef struct (union), use `BigCamelCased`.
 
 ## Macro Naming
 * The head define macro, use upper case words separated by '_' and end with 'H'.
