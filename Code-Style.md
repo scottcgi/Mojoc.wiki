@@ -179,7 +179,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   typedef void  (*CoroutineRun)         (Coroutine* coroutine);
   ```
 
-* The function operation may not succeed and return the flag result, begin with prefix `Try`, then the whole is `BigCamelCased`.
+* The function operation may not succeed, begin with prefix `Try`, then the whole is `BigCamelCased`.
   ```c
   void* (*TryPut)   (ArrayIntMap* arrayIntMap, intptr_t key, void* valuePtr);
   bool  (*TryRemove)(ArrayIntMap* arrayIntMap, intptr_t key);
@@ -204,14 +204,14 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   void (*Destroy)(Texture* texture);
   ```
 
-* The function begin with prefix `Create`, means return malloc pointer, so `Release` and `free` or `Destroy` for delete.
+* The function begin with prefix `Create`, means return the malloc pointer, so `Release` and `free` or `Destroy` for delete.
   ```c
   ArrayList* (*Create)            (int elementTypeSize);
   ArrayList* (*CreateWithSize)    (int elementTypeSize, int size);
   ArrayList* (*CreateWithCapacity)(int elementTypeSize, int capacity);
   ```
 
-* The function begin with prefix `Init`, means pointer members memory on stack, so `Release` or `Destroy` for delete.
+* The function begin with prefix `Init`, means the pointer members memory on stack, so use `Release` or `Destroy` for delete memory.
   ```c
   void (*Init)            (int elementTypeSize, ArrayList*               outArrayList);
   void (*InitWithSize)    (int elementTypeSize, int size,     ArrayList* outArrayList);
@@ -223,6 +223,26 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   Drawable*          (*Create)      (void);
   int                (*GetDrawCalls)(void);
   struct ATweenTool* (*AddAction)   (void);
+  ```
+
+* The function end with `Impl`, means the function must be implemented in `.C` file.
+  ```c
+  extern void Application_MainImpl(void);
+
+
+  struct ATweenActionValueGetSetImpl
+  {
+      TweenActionValueGetSet moveX  [1];
+      TweenActionValueGetSet moveY  [1];
+
+      TweenActionValueGetSet scaleX [1];
+      TweenActionValueGetSet scaleY [1];
+
+      TweenActionValueGetSet rotateZ[1];
+      TweenActionValueGetSet fadeTo [1];
+  };
+
+  extern struct ATweenActionValueGetSetImpl ATweenActionValueGetSetImpl[1];
   ```
 
 ## Struct Naming
