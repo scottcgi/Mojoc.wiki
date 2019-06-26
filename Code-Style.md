@@ -172,46 +172,46 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   static inline float GetWorldScaleY(Drawable*  drawable);
   ```
 
-* The typedef function use `BigCamelCased`, and must has prefix.
+* The typedef function use `BigCamelCased`, and must has a prefix.
   ```c
   typedef float (*TweenActionValueOnGet)(void*      target);
   typedef void  (*TweenActionValueOnSet)(void*      target, float value);
   typedef void  (*CoroutineRun)         (Coroutine* coroutine);
   ```
 
-* The function operation may not succeed, begin with prefix `Try`, then the whole is `BigCamelCased`.
+* The function operation may not succeed, begin with the prefix `Try`, then the whole is `BigCamelCased`.
   ```c
   void* (*TryPut)   (ArrayIntMap* arrayIntMap, intptr_t key, void* valuePtr);
   bool  (*TryRemove)(ArrayIntMap* arrayIntMap, intptr_t key);
   ```
 
-* The function return boolean which is operation purpose, begin with prefix `Is` or `Test` or `Check` , then the whole is `BigCamelCased`.
+* The function return boolean which is operation purpose, begin with the prefix `Is` or `Test` or `Check` , then the whole is `BigCamelCased`.
   ```c
   bool (*IsContains)         (ArrayIntSet*  arrayIntSet, intptr_t element);
   bool (*TestPolygonPoint)   (Array(float)* vertexArr,   float x, float y);
   bool ADrawable_CheckVisible(Drawable*     drawable);
   ```
 
-* The function begin with prefix `Release`, means free struct members memory space, after then the pointer needs to be freed manually.
+* The function begin with the prefix `Release`, means free the struct members memory, after then the pointer needs to be freed manually.
   ```c
   void (*Release)    (Mesh* mesh);
   void (*ReleaseQuad)(DrawAtlas* drawAtlas, SubMesh* subMesh);
   ```
 
-* The function begin with prefix `Destroy`, means free struct members and self memory space, after then the pointer cannot be used.
+* The function begin with the prefix `Destroy`, means free the struct members and self memory, after then the pointer cannot be used.
   ```c
   void (*Destroy)(void);
   void (*Destroy)(Texture* texture);
   ```
 
-* The function begin with prefix `Create`, means return the malloc pointer, so `Release` and `free` or `Destroy` for delete.
+* The function begin with the prefix `Create`, means return the malloc pointer, so use `Release` and `free` or `Destroy` for delete.
   ```c
   ArrayList* (*Create)            (int elementTypeSize);
   ArrayList* (*CreateWithSize)    (int elementTypeSize, int size);
   ArrayList* (*CreateWithCapacity)(int elementTypeSize, int capacity);
   ```
 
-* The function begin with prefix `Init`, means the pointer members memory on stack, so use `Release` or `Destroy` for delete memory.
+* The function begin with the prefix `Init`, means the pointer members memory on stack, so use `Release` or `Destroy` for delete memory.
   ```c
   void (*Init)            (int elementTypeSize, ArrayList*               outArrayList);
   void (*InitWithSize)    (int elementTypeSize, int size,     ArrayList* outArrayList);
@@ -250,28 +250,41 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 * The struct (union) or typedef struct (union), use `BigCamelCased`.
 
 ## Macro Naming
-* The head define macro, use upper case words separated by '_' and end with 'H'.
+
+* The head define macro, use `upper case` words separated by '_' and end with 'H'.
   ```c
   #ifndef STYLE_GUIDE_H
   #define STYLE_GUIDE_H
   ```
 
-* The macro without parameters, use upper case words case words separated by '_'.
+* The macro without parameters, use `upper case` words case words separated by '_'.
   ```c
   #define MATH_PI  3.141592653589793
   #define MATH_2PI 6.283185307179586
   #define MATH_PI2 1.570796326794897
   ```
 
-* The macro with parameters, use BigCamelCased, and must has prefix separated by '_'.
+* The macro with parameters, use `BigCamelCased`, and must has a prefix separated by '_'.
   ```c
   #define AMath_Min(x, y) 
   #define AStruct_GetParent2(memberPtr, structType)
   #define ACoroutine_YieldFrames(waitFrames)
   ```
 
+* The local macro in `.C` file, use `BigCamelCased`, no prefix required, and must `#undef` in same `.C` file.
+  ```c
+  #define CheckIndex(tag, index)
+  #define CheckCallback(callback)
+  #define CheckFingerId(tag, fingerId)
+
+  #undef CheckIndex
+  #undef CheckCallback
+  #undef CheckFingerId
+  ```
+
 ## Others Naming
-* The file name, folder name, resource name, use BigCamelCased.
+
+* The File Name, Folder Name, Resource Name, `use BigCamelCased`.
 
 
 ## Code Format
