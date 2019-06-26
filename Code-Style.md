@@ -284,7 +284,10 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Others Naming
 
-* The File Name, Folder Name, Resource Name, `use BigCamelCased`.
+* The following cases use `BigCamelCased`. 
+  * File Name
+  * Folder Name
+  * Resource Name
 
 
 ## Code Format
