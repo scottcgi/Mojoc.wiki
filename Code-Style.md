@@ -282,6 +282,13 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   #undef CheckFingerId
   ```
 
+* The macro type parameter must end with `Type`.
+  ```c
+  #define ArrayList(ElementType)
+  #define AArrayIntSet_Init(ElementType, increase)
+  #define AArrayList_Pop(arrayList, ElementType)
+  ```
+
 ## Others Naming
 
 * The following cases use `BigCamelCased`. 
@@ -292,7 +299,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Code Format
 * Use space key indent, not tab key.
-* Use 4 spaces indent;
+* Use 4 spaces indent.
 * The pointer '*' on type name side.
   ```c
   int*  p1;
