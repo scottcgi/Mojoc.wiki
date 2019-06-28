@@ -118,7 +118,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Enum Naming
 
-* The enum use `BigCamelCased`, and must has prefix separated by `'_'`.
+* The enum use `BigCamelCased`, and must has prefix separated by `_`.
   ```c
   enum
   {
@@ -134,7 +134,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   };
   ```
 
-* The typedef enum use `BigCamelCased`, and must has prefix separated by `'_'`.
+* The typedef enum use `BigCamelCased`, and must has prefix separated by `_`.
   ```c
   typedef enum
   {
@@ -158,7 +158,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Function Naming
 
-* The global function and global inline function use `BigCamelCased`, and must has prefix separated by `'_'`.
+* The global function and global inline function use `BigCamelCased`, and must has prefix separated by `_`.
   ```c
   extern void         Application_Main        (void);
   static inline void  AApplication_AppendChild(Component* child);
@@ -251,20 +251,20 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Macro Naming
 
-* The head define macro, use `upper case` words separated by `'_'` and end with `'H'`.
+* The head define macro, use `upper case` words separated by `_` and end with `H`.
   ```c
   #ifndef STYLE_GUIDE_H
   #define STYLE_GUIDE_H
   ```
 
-* The macro without parameters, use `upper case` words case words separated by `'_'`.
+* The macro without parameters, use `upper case` words case words separated by `_`.
   ```c
   #define MATH_PI  3.141592653589793
   #define MATH_2PI 6.283185307179586
   #define MATH_PI2 1.570796326794897
   ```
 
-* The macro with parameters, use `BigCamelCased`, and must has a prefix separated by `'_'`.
+* The macro with parameters, use `BigCamelCased`, and must has a prefix separated by `_`.
   ```c
   #define AMath_Min(x, y) 
   #define AStruct_GetParent2(memberPtr, structType)
@@ -298,20 +298,54 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 
 ## Code Format
-* Use space key indent, not tab key.
-* Use 4 spaces indent.
-* The pointer '*' on type name side.
+
+* Use `space` key indent, not `tab` key.
+
+* Use `4 spaces` indent.
+
+* The pointer `*` on type name side.
   ```c
   int*  p1;
   int** p2 = &p1;
   void* Function(char* str);
   ```
-* The '{' and '}' vertical alignment.
+* The `{` or `{{` and `}}` or `}` vertical alignment or on the same line.
   ```c
   {
-    // vertical alignment
-  }
+    ...
+  } // vertical alignment
+  
+
+  {{
+    ...
+  }} // vertical alignment 
+
+
+  {...} // same line
+  
+
+  {{...}} // same line
   ```
+
+* The `{{` and `}}` used for array init.
+  ```c
+  struct AGameMap AGameMap[1] =
+  {{
+      .Init      = Init,
+      .Run       = Run,
+      .RandomMap = RandomMap,
+  }};
+
+  Vector3 vector[1] =
+  {{
+      drawable->modelMatrix->m0,
+      drawable->modelMatrix->m1,
+      drawable->modelMatrix->m2,
+  }};
+
+  #define AMatrix_Make(...) (Matrix4[1]) {{__VA_ARGS__}}
+  ```
+
 
 * The '(' and ')' if need to wrap, then vertical alignment.
   ```c
