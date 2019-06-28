@@ -118,7 +118,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Enum Naming
 
-* The enum use `BigCamelCased`, and must has prefix separated by `_`.
+* The enum use `BigCamelCased`, and must has prefix separated by `'_'`.
   ```c
   enum
   {
@@ -134,7 +134,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   };
   ```
 
-* The typedef enum use `BigCamelCased`, and must has prefix separated by `_`.
+* The typedef enum use `BigCamelCased`, and must has prefix separated by `'_'`.
   ```c
   typedef enum
   {
@@ -158,7 +158,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Function Naming
 
-* The global function and global inline function use `BigCamelCased`, and must has prefix separated by `_`.
+* The global function and global inline function use `BigCamelCased`, and must has prefix separated by `'_'`.
   ```c
   extern void         Application_Main        (void);
   static inline void  AApplication_AppendChild(Component* child);
@@ -251,20 +251,20 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Macro Naming
 
-* The head define macro, use `upper case` words separated by '_' and end with 'H'.
+* The head define macro, use `upper case` words separated by `'_'` and end with `'H'`.
   ```c
   #ifndef STYLE_GUIDE_H
   #define STYLE_GUIDE_H
   ```
 
-* The macro without parameters, use `upper case` words case words separated by '_'.
+* The macro without parameters, use `upper case` words case words separated by `'_'`.
   ```c
   #define MATH_PI  3.141592653589793
   #define MATH_2PI 6.283185307179586
   #define MATH_PI2 1.570796326794897
   ```
 
-* The macro with parameters, use `BigCamelCased`, and must has a prefix separated by '_'.
+* The macro with parameters, use `BigCamelCased`, and must has a prefix separated by `'_'`.
   ```c
   #define AMath_Min(x, y) 
   #define AStruct_GetParent2(memberPtr, structType)
