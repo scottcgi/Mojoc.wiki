@@ -299,9 +299,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Code Format
 
-* Use `space` key indent, not `tab` key.
-
-* Use `4 spaces` indent.
+* Use `4 spaces` key indent, not `tab` key.
 
 * The pointer `*` on type name side.
   ```c
@@ -347,7 +345,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   ```
 
 
-* The '(' and ')' if need to wrap, then vertical alignment.
+* The `(` and `)` if need to wrap, then vertical alignment.
   ```c
   AMath_Max
   (
@@ -368,11 +366,32 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
       ArrayList*             skeletonTimelineArr
   )
   {
-     // ...
+      ...
   }
   ```
 
-* The if, while, for, switch, must have "{}", and one space with "()".
+* The `if`, `while`, `for`, `switch`, must have `{}`, and `one space` with `()`.
+  ```c
+  if ()
+  {
+  }
+  
+
+  while ()
+  {
+  }
+
+
+  for ()
+  {
+  }
+
+
+  switch ()
+  {
+  }
+  ```
+
 * The operator at least one space on both sides.
   ```c
   vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX)
