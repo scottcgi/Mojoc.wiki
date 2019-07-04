@@ -545,10 +545,12 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   } 
   ```
 
-* Comment code block or multiline code.
+* Comment block or multiline code.
   ```c
-  /*
-  This is means comment few blocks of code.
+  /* This is means comment block or multiline code. */
+
+  /* 
+  This is means comment block or multiline code. 
   */
   ```
 
