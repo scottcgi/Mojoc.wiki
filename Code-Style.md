@@ -301,241 +301,224 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 * Use `4 spaces` key indent, not `tab` key.
 
+* One line `120 chars`.
+
+* Space format.
+
+  * The operator at least one space on both sides.
+    ```c
+    vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX)
+    ```
+
+  * The `if`, `while`, `for`, `switch`, must have `{}`, and `one space` with `()`.
+    ```c
+    if (...)
+    {
+    }
+  
+
+    while (...)
+    {
+    }
+
+
+    for (...)
+    {
+    }
+
+
+    switch (...)
+    {
+    }
+    ```
+
+* Indent format.
+
+  * The case `4 spaces` indent, and the break `4 spaces` indent in switch case.
+    ```c
+    switch (...)
+    {
+        case 0:
+            break;
+
+        case 1:
+        {
+            break;
+        }
+    }
+    ```
+
+  * The goto label indent with the current line.
+    ```c
+    static void Function()
+    { 
+         goto Label:
+
+         Label1:
+         int a;
+
+         Label2:
+         int b;
+
+         Label3:
+         int c;
+    }
+    ``` 
+  
+  * The conditional compile, indent with the current line.
+    ```c
+    typedef struct
+    {
+         Sprite       sprite[1];
+         PhysicsBody* body;
+         Enemy*       enemy;
+         ArrowHitType hitType;
+
+         #ifdef APP_DEBUG
+         Drawable     debugDrawable[1];
+         #endif
+    }
+    Arrow;
+
+    void Function()
+    {
+        int a;
+        
+        #ifdef APP_DEBUG
+        int b;
+        #endif
+    }
+
+
+    #ifdef APP_DEBUG
+    Drawable debugDrawable[1];
+    #endif
+    ```
+
+* `{}`, `{{}}` and `()` format.
+
+  * The `{}` and `{{}}` vertical alignment or on the same line.
+    ```c
+    {
+      ...
+    }  // vertical alignment
+  
+    
+    {{
+      ...
+    }} // vertical alignment 
+
+
+    {...} // same line
+  
+
+    {{...}} // same line
+    ```
+
+  * The `{{}}` used for array init.
+    ```c
+    struct AGameMap AGameMap[1] =
+    {{
+        .Init      = Init,
+        .Run       = Run,
+        .RandomMap = RandomMap,
+    }};
+
+    Vector3 vector[1] =
+    {{
+        drawable->modelMatrix->m0,
+        drawable->modelMatrix->m1,
+        drawable->modelMatrix->m2,
+    }};
+
+    #define AMatrix_Make(...) (Matrix4[1]) {{__VA_ARGS__}}
+    ```
+
+  * The `()` if need to wrap, then vertical alignment.
+    ```c
+    AMath_Max
+    (
+        animationData->duration,
+        AArray_Get
+        (
+            deformTimeline->frameArr,
+            deformTimeline->frameArr->length - 1,
+            float
+        )
+    );
+
+    static void ReadAnimationDeform
+    (
+        SkeletonData*          skeletonData,
+        JsonObject*            jsonDeform,
+        SkeletonAnimationData* animationData,
+        ArrayList*             skeletonTimelineArr
+    )
+    {
+        ...
+    }
+    ```
+
+* Line format.
+
+  * Empty two lines around functions.
+    ```c
+    static int a = 100;
+
+
+    static void Function1()
+    {
+    }
+
+
+    static inline void Function2()
+    {
+    }
+
+ 
+    struct A
+    {
+    }
+    ```
+
+  * Empty two lines between different contents.
+    ```c
+    #include "AAA.h"
+    #include "BBB.h"
+
+
+    typedef float (*Function1)(void* target);
+    typedef float (*Function2)();
+
+
+    struct A
+    {
+    }
+
+
+    struct B
+    {
+    }
+
+
+    extern struct B B[1];
+    ```
+
 * The pointer `*` on type name side.
   ```c
   int*  p1;
   int** p2 = &p1;
   void* Function(char* str);
   ```
-* The `{` or `{{` and `}}` or `}` vertical alignment or on the same line.
+
+* In code block try `vertical` alignment.
   ```c
-  {
-    ...
-  } // vertical alignment
-  
-
-  {{
-    ...
-  }} // vertical alignment 
-
-
-  {...} // same line
-  
-
-  {{...}} // same line
-  ```
-
-* The `{{` and `}}` used for array init.
-  ```c
-  struct AGameMap AGameMap[1] =
-  {{
-      .Init      = Init,
-      .Run       = Run,
-      .RandomMap = RandomMap,
-  }};
-
-  Vector3 vector[1] =
-  {{
-      drawable->modelMatrix->m0,
-      drawable->modelMatrix->m1,
-      drawable->modelMatrix->m2,
-  }};
-
-  #define AMatrix_Make(...) (Matrix4[1]) {{__VA_ARGS__}}
-  ```
-
-
-* The `(` and `)` if need to wrap, then vertical alignment.
-  ```c
-  AMath_Max
-  (
-      animationData->duration,
-      AArray_Get
-      (
-          deformTimeline->frameArr,
-          deformTimeline->frameArr->length - 1,
-          float
-      )
-  );
-
-  static void ReadAnimationDeform
-  (
-      SkeletonData*          skeletonData,
-      JsonObject*            jsonDeform,
-      SkeletonAnimationData* animationData,
-      ArrayList*             skeletonTimelineArr
-  )
-  {
-      ...
-  }
-  ```
-
-* The `if`, `while`, `for`, `switch`, must have `{}`, and `one space` with `()`.
-  ```c
-  if ()
-  {
-  }
-  
-
-  while ()
-  {
-  }
-
-
-  for ()
-  {
-  }
-
-
-  switch ()
-  {
-  }
-  ```
-
-* The operator at least one space on both sides.
-  ```c
-  vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX)
-  ```
-
-* The case 4 spaces indent, and break 4 spaces indent in switch case.
-  ```c
-  switch (111)
-  {
-      case 0:
-          break;
-
-      case 1:
-      {
-          break;
-      }
-  }
-  ```
-
-* Empty two lines around functions.
-  ```c
-  static int a = 100;
-
-
-  static void Function1()
-  {
-  }
-
-
-  static inline void Function2()
-  {
-  }
-
- 
-  struct A
-  {
-  }
-  ```
-
-* Empty two lines between different contents.
-  ```c
-  #include "AAA.h"
-  #include "BBB.h"
-
-
-  typedef float (*Function1)(void* target);
-  typedef float (*Function2)();
-
-
-  struct A
-  {
-  }
-
-
-  struct B
-  {
-  }
-
-
-  extern struct B B[1];
-
-
-  ```
-
-* Use split line to separate different logical related contents.
-  ```c
-  // this is split line
-  //--------------------
-
-
-  void Function1();
-
-
-  //--------------------
-  
-
-  void Function2();
-
-
-  void Function3()
-  {
-      int a;
-
-      //---------------- 
-
-      int b;
-  }
-  ```
-
-* The goto label indent with the current line.
-  ```c
-  static void Function()
-  { 
-       goto Label:
-
-       Label1:
-       int a;
-
-       Label2:
-       int b;
-
-       Label3:
-       int c;
-  }
-  ``` 
-
-* The conditional compile, indent with the current line.
-  ```c
-  typedef struct
-  {
-       Sprite       sprite[1];
-       PhysicsBody* body;
-       Enemy*       enemy;
-       ArrowHitType hitType;
-
-       #ifdef APP_DEBUG
-       Drawable     debugDrawable[1];
-       #endif
-  }
-  Arrow;
-
-  void Function()
-  {
-      int a;
-        
-      #ifdef APP_DEBUG
-      int b;
-      #endif
-  }
-
-
-  #ifdef APP_DEBUG
-  Drawable debugDrawable[1];
-  #endif
-  ```
-
-
-* In code block try vertical alignment.
-  ```c
-  Look all examples above, will feel it.
+  See all the examples above.
   ```
 
 ## Code Comment
-* Outside function body use “/***/”.
+
+* Outside function body use `/***/`.
   ```c
   /**
    * Comment struct
@@ -554,14 +537,40 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   }
   ```
 
-* In function body use “//”.
+* In function body use `//`.
+  ```c
+  void Function()
+  {
+    // comment in function body.
+  } 
+  ```
+
 * Comment code block or multiline code.
   ```c
   /*
-  --------------------------------------------
-    This is means comment few blocks of code
-  --------------------------------------------
+  This is means comment few blocks of code.
   */
+  ```
+
+* Use comment line to separate different logical related contents.
+  ```c
+  void Function1();
+
+
+  //--------------------
+  
+
+  void Function2();
+
+
+  void Function3()
+  {
+      int a;
+
+      //---------------- 
+
+      int b;
+  }
   ```
 
 ## Other Rules
