@@ -1,14 +1,16 @@
 Mojoc strictly follow this code style to ensure the C code readability and uniformity. This code style is important to understand how Mojoc works.
 
-* [Basic Naming](#basic-naming)
-* [Variable Naming](#variable-naming)
-* [Abbreviated Naming](#abbreviated-naming)
-* [Goto Label Naming](#goto-label-naming)
-* [Enum Naming](#enum-naming)
-* [Function Naming](#function-naming)
-* [Struct Naming](#struct-naming)
-* [Macro Naming](#macro-naming)
-* [Others Naming](#others-naming)
+* Code Naming
+  * [Basic Naming](#basic-naming)
+  * [Variable Naming](#variable-naming)
+  * [Abbreviated Naming](#abbreviated-naming)
+  * [Goto Label Naming](#goto-label-naming)
+  * [Enum Naming](#enum-naming)
+  * [Function Naming](#function-naming)
+  * [Struct Naming](#struct-naming)
+  * [Macro Naming](#macro-naming)
+  * [Array Naming](#array-naming)
+  * [Others Naming](#others-naming)
 * [Code Format](#code-format)
 * [Code Comment](#code-comment)
 * [Other Rules](#other-rules)
@@ -289,6 +291,10 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   #define AArrayList_Pop(arrayList, ElementType)
   ```
 
+## Array Naming
+
+
+
 ## Others Naming
 
 * The following cases use `BigCamelCased`. 
@@ -307,7 +313,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
   * The operator at least one space on both sides.
     ```c
-    vertexX + (y - vertexY) / (preY - vertexY) * (vertexData[preIndex] - vertexX)
+    vertexX + (y - vertexY) / (preY - vertexY) * (preX - vertexX)
     ```
 
   * The `if`, `while`, `for`, `switch`, must have `{}`, and `one space` with `()`.
