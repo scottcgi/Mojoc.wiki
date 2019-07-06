@@ -17,7 +17,7 @@ Mojoc strictly follow this code style to ensure the C code readability and unifo
   * [Space  Format](#space-format)
   * [Indent Format](#indent-format)
   * [Parentheses Format](#parentheses-format)
-  * [Lines Format](#lines-format)
+  * [Lines  Format](#lines-format)
 
 * [Code Comment](#code-comment)
 * [Other Rules](#other-rules)
@@ -651,13 +651,19 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
   * such as varargs.
     ```c
-    #define  ALog_A(e, ...) e ? (void) 0 : ALog_E(__VA_ARGS__),  assert(e);
+    #define ALog_A(e, ...) e ? (void) 0 : ALog_E(__VA_ARGS__),  assert(e);
     ```
 
-* Do not use 0 or 1 as `boolean` value, `non-boolean` value use `conditional expressions` in conditional judgments.
-
-
-* The `const` variable cannot be modified, do not define `const` in `.h` file and modify in `.c` file.
+* Do not use number as `boolean` value.
+* The `const` variable cannot be modified.
+* Use `++i` whenever possible.
+  ```c
+  for (int i = 0; i < 10; ++i)
+  {
+  }
+  ```
+* Use `enum` instead of macro `#define` whenever possible.
+* Use a monospaced font.
 
 #
 > _**Follow the style, Get the power !**_
