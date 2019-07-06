@@ -235,7 +235,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   struct ATweenTool* (*AddAction)   (void);
   ```
 
-* The function end with `Impl`, means the function must be implemented in `.c` file.
+* The function has suffix `Impl`, means the function must be implemented in `.c` file.
   ```c
   extern void Application_MainImpl(void);
 
@@ -261,7 +261,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Macro Naming
 
-* The head define macro, use `uppercase` words separated by `_` and end with `H`.
+* The head define macro, use `uppercase` words separated by `_` and has suffix `H`.
   ```c
   #ifndef STYLE_GUIDE_H
   #define STYLE_GUIDE_H
@@ -292,7 +292,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   #undef CheckFingerId
   ```
 
-* The macro type parameter must end with `Type`.
+* The macro type parameter must has suffix `Type`.
   ```c
   #define ArrayList(ElementType)
   #define AArrayIntSet_Init(ElementType, increase)
