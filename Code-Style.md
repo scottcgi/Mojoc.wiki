@@ -235,7 +235,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   struct ATweenTool* (*AddAction)   (void);
   ```
 
-* The function end with `Impl`, means the function must be implemented in `.C` file.
+* The function end with `Impl`, means the function must be implemented in `.c` file.
   ```c
   extern void Application_MainImpl(void);
 
@@ -281,7 +281,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   #define ACoroutine_YieldFrames(waitFrames)
   ```
 
-* The local macro in `.C` file, use `BigCamelCased`, no prefix required, and must `#undef` in same `.C` file.
+* The local macro in `.c` file, use `BigCamelCased`, no prefix required, and must `#undef` in same `.c` file.
   ```c
   #define CheckIndex(tag, index)
   #define CheckCallback(callback)
@@ -618,14 +618,46 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   ```
 
 ## Other Rules
-* The parameter macro, only when inline function not working to use.
+* The parameter macro, used only when `inline` function not working.
   * such as shortcut parameters of function call.
+    ```c
+    /**
+     * Shortcut of AArrayList->GetAdd.
+     * return element.
+     */
+     #define AArrayList_GetAdd(arrayList, ElementType) \ 
+     (*(ElementType*) AArrayList->GetAdd(arrayList))
+    ```
   * such as macro specific functionality.
-  * such as generic parameter.
-  * such as varargs.
+    ```c
+    #define CheckIndex(tag, index)                                      \
+    ALog_A                                                              \
+    (                                                                   \
+        ((index) < arrayList->size && (index) >= 0),                    \
+        "AArrayList " tag " failed index error, index = %d, size = %d", \
+        index,                                                          \
+        arrayList->size                                                 \
+    )     
+    ```
 
-* Do not use 0 or 1 as boolean value, non-boolean value use conditional expressions in conditional judgments.
-* The const variable can not modified. Do not define const in .h file and modified in .c file.
+  * such as generic parameter.
+    ```c
+    /**
+     * Marked ArrayList element type.
+     * ElementType: element data type
+     */
+    #define ArrayList(ElementType) ArrayList
+    ```
+
+  * such as varargs.
+    ```c
+    #define ALog_D(...) __android_log_print(ANDROID_LOG_DEBUG, "Mojoc debug", __VA_ARGS__) 
+    ```
+
+* Do not use 0 or 1 as `boolean` value, `non-boolean` value use `conditional expressions` in conditional judgments.
+
+
+* The `const` variable cannot be modified, and do not define `const` in `.h` file and modify in `.c` file.
 
 #
 > _**Follow the style, Get the power !**_
