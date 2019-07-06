@@ -128,7 +128,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Enum Naming
 
-* The enum use `BigCamelCased`, and must has prefix separated by `_`.
+* The enum use `BigCamelCased`, and must have prefix separated by `_`.
   ```c
   enum
   {
@@ -144,7 +144,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   };
   ```
 
-* The typedef enum use `BigCamelCased`, and must has prefix separated by `_`.
+* The typedef enum use `BigCamelCased`, and must have prefix separated by `_`.
   ```c
   typedef enum
   {
@@ -168,7 +168,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Function Naming
 
-* The global function and global inline function use `BigCamelCased`, and must has prefix separated by `_`.
+* The global function and global inline function use `BigCamelCased`, and must have prefix separated by `_`.
   ```c
   extern void         Application_Main        (void);
   static inline void  AApplication_AppendChild(Component* child);
@@ -182,27 +182,27 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   static inline float GetWorldScaleY(Drawable*  drawable);
   ```
 
-* The typedef function use `BigCamelCased`, and must has a prefix.
+* The typedef function use `BigCamelCased`, and must have prefix.
   ```c
   typedef float (*TweenActionValueOnGet)(void*      target);
   typedef void  (*TweenActionValueOnSet)(void*      target, float value);
   typedef void  (*CoroutineRun)         (Coroutine* coroutine);
   ```
 
-* The function operation may not succeed, begin with the prefix `Try`, then the whole is `BigCamelCased`.
+* The function operation may not succeed, begin with prefix `Try`, then the whole is `BigCamelCased`.
   ```c
   void* (*TryPut)   (ArrayIntMap* arrayIntMap, intptr_t key, void* valuePtr);
   bool  (*TryRemove)(ArrayIntMap* arrayIntMap, intptr_t key);
   ```
 
-* The function return boolean which is operation purpose, begin with the prefix `Is` or `Test` or `Check` , then the whole is `BigCamelCased`.
+* The function return boolean which is operation purpose, begin with prefix `Is` or `Test` or `Check` , then the whole is `BigCamelCased`.
   ```c
   bool (*IsContains)         (ArrayIntSet*  arrayIntSet, intptr_t element);
   bool (*TestPolygonPoint)   (Array(float)* vertexArr,   float x, float y);
   bool ADrawable_CheckVisible(Drawable*     drawable);
   ```
 
-* The function begin with the prefix `Release`, means free the struct members memory, after then the pointer needs to be freed manually.
+* The function begin with prefix `Release`, means free the struct members memory, after then the pointer needs to be freed manually.
   ```c
   void (*Release)    (Mesh* mesh);
   void (*ReleaseQuad)(DrawAtlas* drawAtlas, SubMesh* subMesh);
@@ -214,14 +214,14 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   void (*Destroy)(Texture* texture);
   ```
 
-* The function begin with the prefix `Create`, means return the malloc pointer, so use `Release` and `free` or `Destroy` for delete.
+* The function begin with prefix `Create`, means return the malloc pointer, so use `Release` and `free` or `Destroy` for delete.
   ```c
   ArrayList* (*Create)            (int elementTypeSize);
   ArrayList* (*CreateWithSize)    (int elementTypeSize, int size);
   ArrayList* (*CreateWithCapacity)(int elementTypeSize, int capacity);
   ```
 
-* The function begin with the prefix `Init`, means the pointer members memory on stack, so use `Release` or `Destroy` for delete memory.
+* The function begin with prefix `Init`, means the pointer members memory on stack, so use `Release` or `Destroy` for delete memory.
   ```c
   void (*Init)            (int elementTypeSize, ArrayList*               outArrayList);
   void (*InitWithSize)    (int elementTypeSize, int size,     ArrayList* outArrayList);
@@ -235,7 +235,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   struct ATweenTool* (*AddAction)   (void);
   ```
 
-* The function has suffix `Impl`, means the function must be implemented in `.c` file.
+* The function have suffix `Impl`, means the function must be implemented in `.c` file.
   ```c
   extern void Application_MainImpl(void);
 
@@ -261,7 +261,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Macro Naming
 
-* The head define macro, use `uppercase` words separated by `_` and has suffix `H`.
+* The head define macro, use `uppercase` words separated by `_` and have suffix `H`.
   ```c
   #ifndef STYLE_GUIDE_H
   #define STYLE_GUIDE_H
@@ -274,7 +274,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   #define MATH_PI2 1.570796326794897
   ```
 
-* The macro with parameters, use `BigCamelCased`, and must has a prefix separated by `_`.
+* The macro with parameters, use `BigCamelCased`, and must have prefix separated by `_`.
   ```c
   #define AMath_Min(x, y) 
   #define AStruct_GetParent2(memberPtr, structType)
@@ -292,7 +292,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   #undef CheckFingerId
   ```
 
-* The macro type parameter must has suffix `Type`.
+* The macro type parameter must have suffix `Type`.
   ```c
   #define ArrayList(ElementType)
   #define AArrayIntSet_Init(ElementType, increase)
