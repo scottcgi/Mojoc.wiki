@@ -11,9 +11,17 @@ Mojoc strictly follow this code style to ensure the C code readability and unifo
   * [Macro Naming](#macro-naming)
   * [Array Naming](#array-naming)
   * [Others Naming](#others-naming)
-* [Code Format](#code-format)
+
+* Code Format
+  * [Basic  Format](#basic-format)
+  * [Space  Format](#space-format)
+  * [Indent Format](#indent-format)
+  * [Parentheses Format](#parentheses-format)
+  * [Lines Format](#lines-format)
+
 * [Code Comment](#code-comment)
 * [Other Rules](#other-rules)
+
 
 ## Basic Naming
 
@@ -86,7 +94,7 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Abbreviated Naming
 
-* The abbreviated words use `upper case words` or `lower case words`.
+* The abbreviated words use `uppercase` words or `lowercase` words.
   ```c
   typedef struct
   {
@@ -253,13 +261,13 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Macro Naming
 
-* The head define macro, use `upper case` words separated by `_` and end with `H`.
+* The head define macro, use `uppercase` words separated by `_` and end with `H`.
   ```c
   #ifndef STYLE_GUIDE_H
   #define STYLE_GUIDE_H
   ```
 
-* The macro without parameters, use `upper case` words case words separated by `_`.
+* The macro without parameters, use `uppercase` words separated by `_`.
   ```c
   #define MATH_PI  3.141592653589793
   #define MATH_2PI 6.283185307179586
@@ -293,7 +301,38 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
 ## Array Naming
 
+* Array as parameter, use `[]` form, not `*` form.
+  ```c
+  void (*SetTimeToBuff)(char        buff  [], int seconds);
+  int  (*BinarySearch) (const float values[], int valuesLength, float target);
+  ```
 
+* Array as parameter, use `[length]` form, if the length is clear.
+  ```c
+  void (*GetLanguageCode)(char outLanguageCode[2]);
+  ```
+
+* Array variable use `[length]` form, if the length is clear.
+  ```c
+  extern struct AMesh AMesh[1];
+
+
+  struct AGLInfo
+  {
+      GLfloat pointSizeRange[2];
+      GLfloat lineWidthRange[2];
+  }
+
+
+  ArrayIntSet set[1] = AArrayIntSet_Init(ElementType, increase);
+  ```
+
+* Array composite literal use `[length]` form, if the length is clear.
+  ```c
+  #define AColor_Make(r, g, b, a) (Color[1])   {{r, g, b, a }}
+  #define AMatrix_Make(...)       (Matrix4[1]) {{__VA_ARGS__}}
+  InitSprite(outSprite, texture, (Array(Quad)[1]) {quad, 1}); 
+  ```
 
 ## Others Naming
 
@@ -303,223 +342,220 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   * Resource Name
 
 
-## Code Format
+## Basic Format
 
 * Use `4 spaces` key indent, not `tab` key.
-
 * One line `120 chars`.
-
-* Space format.
-
-  * The operator at least one space on both sides.
-    ```c
-    vertexX + (y - vertexY) / (preY - vertexY) * (preX - vertexX)
-    ```
-
-  * The `if`, `while`, `for`, `switch`, must have `{}`, and `one space` with `()`.
-    ```c
-    if (...)
-    {
-    }
-  
-
-    while (...)
-    {
-    }
-
-
-    for (...)
-    {
-    }
-
-
-    switch (...)
-    {
-    }
-    ```
-
-* Indent format.
-
-  * The case `4 spaces` indent, and the break `4 spaces` indent in switch case.
-    ```c
-    switch (...)
-    {
-        case 0:
-            break;
-
-        case 1:
-        {
-            break;
-        }
-    }
-    ```
-
-  * The goto label indent with the current line.
-    ```c
-    static void Function()
-    { 
-         goto Label:
-
-         Label1:
-         int a;
-
-         Label2:
-         int b;
-
-         Label3:
-         int c;
-    }
-    ``` 
-  
-  * The conditional compile, indent with the current line.
-    ```c
-    typedef struct
-    {
-         Sprite       sprite[1];
-         PhysicsBody* body;
-         Enemy*       enemy;
-         ArrowHitType hitType;
-
-         #ifdef APP_DEBUG
-         Drawable     debugDrawable[1];
-         #endif
-    }
-    Arrow;
-
-    void Function()
-    {
-        int a;
-        
-        #ifdef APP_DEBUG
-        int b;
-        #endif
-    }
-
-
-    #ifdef APP_DEBUG
-    Drawable debugDrawable[1];
-    #endif
-    ```
-
-* `{}`, `{{}}` and `()` format.
-
-  * The `{}` and `{{}}` vertical alignment or on the same line.
-    ```c
-    {
-      ...
-    }  // vertical alignment
-  
-    
-    {{
-      ...
-    }} // vertical alignment 
-
-
-    {...} // same line
-  
-
-    {{...}} // same line
-    ```
-
-  * The `{{}}` used for array init.
-    ```c
-    struct AGameMap AGameMap[1] =
-    {{
-        .Init      = Init,
-        .Run       = Run,
-        .RandomMap = RandomMap,
-    }};
-
-    Vector3 vector[1] =
-    {{
-        drawable->modelMatrix->m0,
-        drawable->modelMatrix->m1,
-        drawable->modelMatrix->m2,
-    }};
-
-    #define AMatrix_Make(...) (Matrix4[1]) {{__VA_ARGS__}}
-    ```
-
-  * The `()` if need to wrap, then vertical alignment.
-    ```c
-    AMath_Max
-    (
-        animationData->duration,
-        AArray_Get
-        (
-            deformTimeline->frameArr,
-            deformTimeline->frameArr->length - 1,
-            float
-        )
-    );
-
-    static void ReadAnimationDeform
-    (
-        SkeletonData*          skeletonData,
-        JsonObject*            jsonDeform,
-        SkeletonAnimationData* animationData,
-        ArrayList*             skeletonTimelineArr
-    )
-    {
-        ...
-    }
-    ```
-
-* Line format.
-
-  * Empty two lines around functions.
-    ```c
-    static int a = 100;
-
-
-    static void Function1()
-    {
-    }
-
-
-    static inline void Function2()
-    {
-    }
-
- 
-    struct A
-    {
-    }
-    ```
-
-  * Empty two lines between different contents.
-    ```c
-    #include "AAA.h"
-    #include "BBB.h"
-
-
-    typedef float (*Function1)(void* target);
-    typedef float (*Function2)();
-
-
-    struct A
-    {
-    }
-
-
-    struct B
-    {
-    }
-
-
-    extern struct B B[1];
-    ```
-
 * The pointer `*` on type name side.
   ```c
   int*  p1;
   int** p2 = &p1;
   void* Function(char* str);
   ```
-
 * In code block try `vertical` alignment.
   ```c
   See all the examples above.
+  ```
+
+
+## Space Format
+
+* The operator at least `one space` on both sides.
+  ```c
+  vertexX + (y - vertexY) / (preY - vertexY) * (preX - vertexX)
+  ```
+
+* The `if, while, for, switch`, must have `{}`, and `one space` with `()`.
+  ```c
+  if (...)
+  {
+  }
+  
+
+  while (...)
+  {
+  }
+
+
+  for (...)
+  {
+  }
+
+
+  switch (...)
+  {
+  }
+  ```
+
+## Indent Format
+
+* The case `4 spaces` indent, and the break `4 spaces` indent in switch case.
+  ```c
+  switch (...)
+  {
+      case 0:
+          break;
+
+      case 1:
+      {
+          break;
+      }
+  }
+  ```
+
+* The goto label indent with the current line.
+  ```c
+  static void Function()
+  { 
+       goto Label:
+
+       Label1:
+       int a;
+
+       Label2:
+       int b;
+
+       Label3:
+       int c;
+  }
+  ``` 
+  
+* The conditional compile, indent with the current line.
+  ```c
+  typedef struct
+  {
+       Sprite       sprite[1];
+       PhysicsBody* body;
+       Enemy*       enemy;
+       ArrowHitType hitType;
+
+       #ifdef APP_DEBUG
+       Drawable     debugDrawable[1];
+       #endif
+  }
+  Arrow;
+
+  void Function()
+  {
+      int a;
+        
+      #ifdef APP_DEBUG
+      int b;
+      #endif
+  }
+
+
+  #ifdef APP_DEBUG
+  Drawable debugDrawable[1];
+  #endif
+  ```
+
+## Parentheses Format
+
+* The `{}` and `{{}}` vertical alignment or on the same line.
+  ```c
+  {
+    ...
+  }  // vertical alignment
+  
+    
+  {{
+    ...
+  }} // vertical alignment 
+
+
+  {...} // same line
+  
+
+  {{...}} // same line
+  ```
+
+* The `{{}}` used for array init.
+  ```c
+  struct AGameMap AGameMap[1] =
+  {{
+      .Init      = Init,
+      .Run       = Run,
+      .RandomMap = RandomMap,
+  }};
+
+  Vector3 vector[1] =
+  {{
+      drawable->modelMatrix->m0,
+      drawable->modelMatrix->m1,
+      drawable->modelMatrix->m2,
+  }};
+
+  #define AMatrix_Make(...) (Matrix4[1]) {{__VA_ARGS__}}
+  ```
+
+* The `()` if need to wrap, then vertical alignment.
+  ```c
+  AMath_Max
+  (
+      animationData->duration,
+      AArray_Get
+      (
+          deformTimeline->frameArr,
+          deformTimeline->frameArr->length - 1,
+          float
+      )
+  );
+
+  static void ReadAnimationDeform
+  (
+      SkeletonData*          skeletonData,
+      JsonObject*            jsonDeform,
+      SkeletonAnimationData* animationData,
+      ArrayList*             skeletonTimelineArr
+  )
+  {
+  }
+  ```
+
+## Lines Format
+
+* Empty `two lines` around functions.
+  ```c
+  static int a = 100;
+
+
+  static void Function1()
+  {
+  }
+
+
+  static inline void Function2()
+  {
+  }
+
+ 
+  struct A
+  {
+  }
+  ```
+
+* Empty `two lines` between different contents.
+  ```c
+  #include "AAA.h"
+  #include "BBB.h"
+
+
+  typedef float (*Function1)(void* target);
+  typedef float (*Function2)();
+
+
+  struct A
+  {
+  }
+
+
+  struct B
+  {
+  }
+
+
+  extern struct B B[1];
   ```
 
 ## Code Comment
