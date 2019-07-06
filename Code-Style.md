@@ -651,13 +651,13 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 
   * such as varargs.
     ```c
-    #define ALog_D(...) __android_log_print(ANDROID_LOG_DEBUG, "Mojoc debug", __VA_ARGS__) 
+    #define  ALog_A(e, ...) e ? (void) 0 : ALog_E(__VA_ARGS__),  assert(e);
     ```
 
 * Do not use 0 or 1 as `boolean` value, `non-boolean` value use `conditional expressions` in conditional judgments.
 
 
-* The `const` variable cannot be modified, and do not define `const` in `.h` file and modify in `.c` file.
+* The `const` variable cannot be modified, do not define `const` in `.h` file and modify in `.c` file.
 
 #
 > _**Follow the style, Get the power !**_
