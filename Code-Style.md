@@ -655,6 +655,11 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
     ```
 
 * Do not use number as `boolean` value.
+* The `coefficient` number uses `int` unless it is a `float`.
+  ```c
+  float f1 = sprite->width / 2;
+  float f2 = sprite->width / 2.5f;
+  ```
 * The `const` variable cannot be modified.
 * Use `++i` whenever possible.
   ```c
