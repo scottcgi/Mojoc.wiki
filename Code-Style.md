@@ -617,6 +617,31 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   }
   ```
 
+* Use comment line to mark macros `#ifdef Platform_X` or multiple `#endif`.
+```c
+#ifndef PLATFORM_H
+#define PLATFORM_H
+
+
+//------------------------
+#ifdef IS_PLATFORM_ANDROID
+//------------------------
+
+
+// platform codes.
+
+
+//---------------------------
+#endif // IS_PLATFORM_ANDROID
+//---------------------------
+
+
+//------------------
+#endif // PLATFORM_H
+//------------------
+```
+
+
 ## Other Rules
 * The parameter macro, used only when `inline` function not working.
   * such as shortcut parameters of function call.
