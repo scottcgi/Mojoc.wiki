@@ -1,5 +1,3 @@
-_Welcome to the Mojoc wiki._
-
 ## Quick Start
 
 Follow three steps to quick start on Mojoc.
