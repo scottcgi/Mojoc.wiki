@@ -1,13 +1,17 @@
-**Welcome to the Mojoc wiki, follow these three steps for quick start.**
+_Welcome to the Mojoc wiki._
 
-## Step 1.
+## Quick Start
+
+Follow three steps to quick start on Mojoc.
+
+#### Step 1.
 Get the source code, have three options.
 
 * Git from <https://github.com/scottcgi/Mojoc.git>
 * Download git master zip file <https://github.com/scottcgi/Mojoc/archive/master.zip>
 * Download released version <https://github.com/scottcgi/Mojoc/releases>
 
-## Step 2.
+#### Step 2.
 
 Running sample [SuperLittleRed](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed), debugging on phone.
 
@@ -25,7 +29,7 @@ Running sample [SuperLittleRed](https://github.com/scottcgi/Mojoc/tree/master/Sa
 
 The AndroidStudio and XCode already config sample source code reference [engine code](https://github.com/scottcgi/Mojoc/tree/master/Engine). So any engine code changes will present in sample game.
 
-## Step 3.
+#### Step 3.
 Understanding source code.
 
 * [Code Style](https://github.com/scottcgi/Mojoc/wiki/Code-Style) is unified code writing style, all source code following.
@@ -42,5 +46,3 @@ The `.C` source code of Mojoc in Android Studio may have a type of error msg —
 Obviously, this is an AS bug — that the AS error references the function defined in `.h` file, rather than the static function implemented in the `.c` file.
 
 So, in Xcode everything is fine.
-
-
