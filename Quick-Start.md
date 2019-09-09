@@ -1,14 +1,15 @@
-Welcome to the Mojoc wiki, follow these steps for quick start.
+**Welcome to the Mojoc wiki, follow these three steps for quick start.**
 
 ## Step 1.
 Get the source code, have three options.
 
-* Git from [https://github.com/scottcgi/Mojoc.git](https://github.com/scottcgi/Mojoc.git)
-* Download git master zip file [https://github.com/scottcgi/Mojoc/archive/master.zip](https://github.com/scottcgi/Mojoc/archive/master.zip)
-* Download released version [https://github.com/scottcgi/Mojoc/releases](https://github.com/scottcgi/Mojoc/releases)
+* Git from <https://github.com/scottcgi/Mojoc.git>
+* Download git master zip file <https://github.com/scottcgi/Mojoc/archive/master.zip>
+* Download released version <https://github.com/scottcgi/Mojoc/releases>
 
 ## Step 2.
-Running samples, [Super Little Red](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed), playing on phone.
+
+Running sample [SuperLittleRed](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed), debugging on phone.
 
   * [IOS Folder](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed/IOS) is XCode project that all set up well, just open it with XCode. The only thing need to be set is switch Mojoc platform macro in [Platform.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Toolkit/Platform/Platform.h).
     ```c
@@ -28,11 +29,18 @@ The AndroidStudio and XCode already config sample source code reference [engine 
 Understanding source code.
 
 * [Code Style](https://github.com/scottcgi/Mojoc/wiki/Code-Style) is unified code writing style, all source code following.
-* [OOC (Object Oriented C)](https://github.com/scottcgi/Mojoc/wiki/OOC-(Object-Oriented-C)) is the OOP(Object Oriented Programming) model of C language. Mojoc use extremely lightweight OOC model, very easy to understanding and using. Following this rules make C language can build complex project that organize and reuse large amounts of code.
+* [OOC (Object Oriented C)](https://github.com/scottcgi/Mojoc/wiki/OOC-(Object-Oriented-C)) is the OOP (Object Oriented Programming) model of C language. Mojoc use extremely lightweight OOC model, very easy to understanding and using. Following this rules make C language can build complex project that organize and reuse large amounts of code.
 * [Component Architecture](https://github.com/scottcgi/Mojoc/wiki/Component-Architecture) is code architecture support gameplay logic. Sample [code](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed/Code) reflecting this function.
+* [Code Details](https://github.com/scottcgi/Mojoc/wiki/Code-Details) are introduced the engine modules and functions of each code file. Through this can understand all the code of Mojoc.
 
-## Step 4.
-[Code Details](https://github.com/scottcgi/Mojoc/wiki/Code-Details) are introduced the engine modules and functions of each code file. Through this can understand all the code of Mojoc.
+The sample [SuperLittleRed](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed) give an aspect of using Mojoc. Modify and debug the source code helps understand all about Mojoc.
 
-## Step 5.
-The sample [Super Little Red](https://github.com/scottcgi/Mojoc/tree/master/Samples/SuperLittleRed) give an aspect of using Mojoc. Modify and debug the source code helps understand all about Mojoc.
+## Android Studio Bug
+
+The `.C` source code of Mojoc in Android Studio may have a type of error msg — `"Field 'xxx' must be static"`. But this will not affect compile and run.
+
+Obviously, this is an AS bug — that the AS error references the function defined in `.h` file, rather than the static function implemented in the `.c` file.
+
+So, in Xcode everything is fine.
+
+
