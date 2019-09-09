@@ -1,1 +1,1 @@
-Test
+[Test](https://github.com/scottcgi/Mojoc/wiki/Test)
