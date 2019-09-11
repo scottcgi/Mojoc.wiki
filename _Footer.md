@@ -1,0 +1,1 @@
+* [Home](https://github.com/scottcgi/Mojoc/wiki)
