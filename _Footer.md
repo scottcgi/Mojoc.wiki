@@ -1,1 +1,1 @@
-* [Home](https://github.com/scottcgi/Mojoc/wiki)
+**[ [Home](https://github.com/scottcgi/Mojoc/wiki) ]**
