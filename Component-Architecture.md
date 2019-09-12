@@ -1,4 +1,4 @@
-Mojoc combines Component-Based, State-Machine, Message-Driven in one structure, which is [Component](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Component.h).
+Mojoc combines Component-Based, State-Machine, Message-Driven in one structure, which is **Mojoc Component**.
 
 * [Component-Based](#component-based)
 * [State-Machine](#state-machine)
@@ -6,7 +6,7 @@ Mojoc combines Component-Based, State-Machine, Message-Driven in one structure, 
 * [Mojoc Component](#mojoc-component)
 
 ## Component-Based
-Here, there is no Entity to manage Components. The Entity function is merged into the Component. So all components build a recursive tree structure. A Component is a minimal reusable structure, and can manage a group of child Components.
+There is no Entity to manage Components here, because the Entity functions are merged into the Component. The result is that all components build a recursive tree structure, and the Component is a minimal reusable structure, which can manage a set of subcomponents.
 
 ```c
 struct Component
@@ -27,13 +27,13 @@ struct AComponent
 };
 ```
 
-* Component through childMap control child components.
-* Parallel child components are sorted by order.
+* `Component` through `childMap` control subcomponents.
+* Parallel subcomponents are sorted by order.
 
 ## State-Machine
-A Component has one or more states, and must be in a state. This means the Component has own State-Machine. Why Component has a State-Machine? 
+A Component has one or more states, and must be in a certain state — everything has a state, this is an abstract mapping. And the Component as a minimal reusable structure, usually has data and behavior, the state is the presentation of different behaviors under the different data.
 
-Because everything has a state, this is an abstract mapping. The Component as a minimal reusable structure, usually has data and behavior, the state is the presentation of different behaviors under the different data.
+So this is means the Component can has own State-Machine to control and manage its states.
 
 ```c
 struct ComponentState
@@ -65,7 +65,7 @@ struct AComponent
 * Components can build a hierarchical state machine system.
 
 ## Message-Driven
-Component can be either a message publisher or a message subscriber. It‘s like a minimal interactive structure, Component implement control and feedback.
+The Component can be either a message publisher or a message subscriber. It‘s like a minimal interactive structure, and the Component implements the control and feedback.
 
 ```c
 struct Component
@@ -83,9 +83,14 @@ struct AComponent
 };
 ```
 
-* SendMessage and Notify, both use OnMessage receive message notification.
-* SendMessage for all child components.
-* Notify for subscription components.
+* `SendMessage` and `Notify`, both use `OnMessage` receive message notification.
+* `SendMessage` for all subcomponents.
+* `Notify` for subscription components.
 
 ## Mojoc Component
-It's a minimal reusable, interactive, stateful, composable structure.
+It's a minimal reusable, interactive, stateful, composable, extensible structure. And the code implementation is as follows:
+* [Component.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Component.h)
+* [Component.c](https://github.com/scottcgi/Mojoc/blob/master/Engine/Application/Component.c)
+
+##
+:curly_loop:
