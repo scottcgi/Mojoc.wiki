@@ -1,25 +1,26 @@
-Mojoc strictly follow this code style to ensure the C code readability and uniformity. This code style is important to understand how Mojoc works.
+Mojoc strictly follow this code style to ensure the C code **readability** and **uniformity**. This code style is important to understand how Mojoc works.
 
-* Code Naming
-  * [Basic Naming](#basic-naming)
-  * [Variable Naming](#variable-naming)
-  * [Abbreviated Naming](#abbreviated-naming)
-  * [Goto Label Naming](#goto-label-naming)
-  * [Enum Naming](#enum-naming)
-  * [Function Naming](#function-naming)
-  * [Struct Naming](#struct-naming)
-  * [Macro Naming](#macro-naming)
-  * [Array Naming](#array-naming)
-  * [Others Naming](#others-naming)
+#### Code Naming
+* [Basic Naming](#basic-naming)
+* [Variable Naming](#variable-naming)
+* [Abbreviated Naming](#abbreviated-naming)
+* [Goto Label Naming](#goto-label-naming)
+* [Enum Naming](#enum-naming)
+* [Function Naming](#function-naming)
+* [Struct Naming](#struct-naming)
+* [Macro Naming](#macro-naming)
+* [Array Naming](#array-naming)
+* [Others Naming](#others-naming)
 
-* Code Format
-  * [Basic  Format](#basic-format)
-  * [Space  Format](#space-format)
-  * [Indent Format](#indent-format)
-  * [Parentheses Format](#parentheses-format)
-  * [Lines  Format](#lines-format)
+#### Code Format
+* [Basic   Format](#basic-format)
+* [Space   Format](#space-format)
+* [Indent  Format](#indent-format)
+* [Parentheses Format](#parentheses-format)
+* [Lines   Format](#lines-format)
+* [Comment format](#code-comment)
 
-* [Code Comment](#code-comment)
+#### Others
 * [Other Rules](#other-rules)
 
 
@@ -618,28 +619,28 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   ```
 
 * Use comment line to mark macros `#ifdef Platform_X` or multiple `#endif`.
-```c
-#ifndef PLATFORM_H
-#define PLATFORM_H
+  ```c
+  #ifndef PLATFORM_H
+  #define PLATFORM_H
 
 
-//------------------------
-#ifdef IS_PLATFORM_ANDROID
-//------------------------
+  //------------------------
+  #ifdef IS_PLATFORM_ANDROID
+  //------------------------
 
 
-// platform codes.
+  // platform codes.
 
 
-//---------------------------
-#endif // IS_PLATFORM_ANDROID
-//---------------------------
+  //---------------------------
+  #endif // IS_PLATFORM_ANDROID
+  //---------------------------
 
 
-//------------------
-#endif // PLATFORM_H
-//------------------
-```
+  //------------------
+  #endif // PLATFORM_H
+  //------------------
+  ```
 
 
 ## Other Rules
@@ -696,4 +697,4 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 * Use a monospaced font.
 
 #
-> _**Follow the style, Get the power !**_
+:smiling_imp: _**Follow Style, Feel Power !**_
