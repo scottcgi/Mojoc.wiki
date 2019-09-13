@@ -1,5 +1,7 @@
 
-<img src="https://github.com/scottcgi/Mojoc/raw/master/Docs/Pic/Architecture.png" width="414" height="336" alt="Mojoc Engine Architecture" title="Mojoc Engine Architecture" />
+<img src="https://github.com/scottcgi/Mojoc/raw/master/Docs/Pic/Architecture.png" width="790" height="560" alt="Mojoc Engine Architecture" title="Mojoc Engine Architecture" />
+
+Mojoc modules have dependency hierarchy, the upper layer can reference the lower layer, but the lower layer cannot reference the upper layer, and parallel modules cannot be referenced to each other. This ensures minimal dependency compilation of modules.
 
 * [Toolkit Module](#toolkit-module)
 * [ThirdParty Module](#thirdparty-module)
