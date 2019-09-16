@@ -41,3 +41,6 @@ The `.C` source code of Mojoc in Android Studio may have a type of error msg —
 Obviously, this is an AS bug — that the AS error references the function defined in `.h` file, rather than the static function implemented in the `.c` file.
 
 So, in Xcode everything is fine.
+
+##
+:door:
