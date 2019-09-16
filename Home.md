@@ -11,6 +11,9 @@ _**Welcome to the Mojoc wiki !**_  — The **Mojoc Game Engine** is licensed und
 * [Code Details](https://github.com/scottcgi/Mojoc/wiki/Code-Details)
 * [Roadmap](https://github.com/scottcgi/Mojoc#roadmap)
 
+## 中文指南
+* [又在写代码（知乎专栏）](https://zhuanlan.zhihu.com/p/52864752)
+
 ##
 :flags:
 
