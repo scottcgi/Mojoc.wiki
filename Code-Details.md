@@ -62,8 +62,8 @@ The [ThirdParty](https://github.com/scottcgi/Mojoc/tree/master/Engine/ThirdParty
 [Application](https://github.com/scottcgi/Mojoc/tree/master/Engine/Application) module is app control and interaction layer. It provides app lifecycle callback, input event, native platform functions, component architecture and so on.
 
 * [Platform](https://github.com/scottcgi/Mojoc/tree/master/Engine/Application/Platform) are platform-related implementations.
-  * [Platform/Android](https://github.com/scottcgi/Mojoc/tree/master/Engine/Application/Platform/Android) are native implementations in Android.
-  * [Platform/IOS](https://github.com/scottcgi/Mojoc/tree/master/Engine/Application/Platform/IOS) are native implementations in IOS.
+  * [Platform/Android](https://github.com/scottcgi/Mojoc/tree/master/Engine/Application/Platform/Android) are native function implementations in Android.
+  * [Platform/IOS](https://github.com/scottcgi/Mojoc/tree/master/Engine/Application/Platform/IOS) are native function implementations in IOS.
 
 ## 
 :book:
