@@ -693,9 +693,19 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   }
   ```
 * Assignment appears in the `if` or `while` statement, adding brackets.
-  ```
-  int tmp;
+  ```c
+  int intVal;
+  if ((intVal = GetInt())) 
+  {
+      int tmp = intVal * 100;
+  }
 
+  int intVal1;
+  int intVal2 = GetInt();
+  while ((intVal1 = intVal2)) 
+  {
+      int tmp = intVal1 * 100;
+  }
   ```
 * The `const` variable cannot be modified.
 * Use `enum` instead of macro `#define` whenever possible.
