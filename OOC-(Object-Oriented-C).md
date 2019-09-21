@@ -8,6 +8,7 @@ Mojoc strictly follow this OOC programing model. The model is customized by C un
 * [Override](#override)
 * [Memory](#memory)
 * [Examples](#examples)
+* [Sample](#Sample)
 
 ## Singleton
 
@@ -253,6 +254,10 @@ If we want to override Sprite's `Draw` function:
 * [Sprite.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Graphics/OpenGL/Sprite.h)
 * [Sprite.c](https://github.com/scottcgi/Mojoc/blob/master/Engine/Graphics/OpenGL/Sprite.c)
 * [Struct.h](https://github.com/scottcgi/Mojoc/blob/master/Engine/Toolkit/HeaderUtils/Struct.h)
+
+## Sample
+
+Mojoc uses [OOC Spine](https://github.com/scottcgi/Mojoc/tree/master/Engine/Extension/Spine) to implement the Java [OOP Spine](https://github.com/EsotericSoftware/spine-runtimes/tree/3.5/spine-libgdx/spine-libgdx/src/com/esotericsoftware/spine).
 
 ##
 :rocket:
