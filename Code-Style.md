@@ -686,13 +686,18 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
   float f1 = sprite->width / 2;
   float f2 = sprite->width / 2.5f;
   ```
-* The `const` variable cannot be modified.
 * Use `++i` whenever possible.
   ```c
   for (int i = 0; i < 10; ++i)
   {
   }
   ```
+* Assignment appears in the `if` or `while` statement, adding brackets.
+  ```
+  int tmp;
+
+  ```
+* The `const` variable cannot be modified.
 * Use `enum` instead of macro `#define` whenever possible.
 * Use a monospaced font.
 
