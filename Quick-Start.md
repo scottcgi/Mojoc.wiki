@@ -38,7 +38,7 @@ The sample [SuperLittleRed](https://github.com/scottcgi/Mojoc/tree/master/Sample
 
 The `.C` source code of Mojoc in Android Studio may have a type of error msg — `"Field 'xxx' must be static"`. But this will not affect compile and run.
 
-Obviously, this is an AS bug — that the AS error references the function defined in `.h` file, rather than the static function implemented in the `.c` file. — (**the AS 3.5 fixed this bug**)
+Obviously, this is an AS bug — that the AS error references the function defined in `.h` file, rather than the static function implemented in the `.c` file.
 
 So, in Xcode everything is fine.
 
