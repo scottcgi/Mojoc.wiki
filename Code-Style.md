@@ -712,4 +712,4 @@ The basic use CamelCased, this is `BigCamelCased`, this is `smallCamelCased`.
 * Use a monospaced font.
 
 #
-:smiling_imp: _**Follow Style, Feel Power !**_
+:smiling_imp: _**Follow the Style, Feel the Power !**_
