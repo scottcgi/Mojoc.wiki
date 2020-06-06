@@ -42,5 +42,7 @@ Obviously, this is an AS bug — that the AS error references the function defin
 
 So, in Xcode everything is fine.
 
+**Finally, this bug was fixed in AS 4.0.0.**
+
 ##
 :door:
